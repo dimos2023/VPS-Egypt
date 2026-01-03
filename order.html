@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="طلب خادم VPS مُدار بالكامل بالجنيه المصري.">
+  <title>طلب السيرفر | VPS مصر</title>
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: radial-gradient(90% 90% at 20% 20%, rgba(0, 212, 255, 0.12), transparent 40%),
+                  radial-gradient(80% 80% at 80% 0%, rgba(168, 85, 247, 0.12), transparent 50%),
+                  linear-gradient(140deg, #0f172a 0%, #0b1224 45%, #0c1327 100%);
+    }
+
+    .order-hero {
+      padding: var(--space-16) 0 var(--space-12);
+      text-align: center;
+    }
+
+    .order-grid {
+      display: grid;
+      gap: var(--space-6);
+    }
+
+    @media (min-width: 1024px) {
+      .order-grid {
+        grid-template-columns: 1.2fr 1fr;
+      }
+    }
+
+    .summary-list div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--border);
+      color: rgba(240, 240, 240, 0.9);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    @media (min-width: 768px) {
+      .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .form-grid .full {
+      grid-column: 1 / -1;
+    }
+
+    .muted {
+      color: rgba(240, 240, 240, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <main class="page-wrapper">
+    <nav class="container px-4 py-4 flex items-center justify-start">
+      <a href="index.html" class="btn btn-ghost inline-flex items-center gap-2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+          <polyline points="15 18 9 12 15 6"></polyline>
+          <line x1="9" y1="12" x2="21" y2="12"></line>
+        </svg>
+        <span>العودة للصفحة الرئيسية</span>
+      </a>
+    </nav>
+
+    <section class="order-hero container">
+      <div class="glass inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style="color: var(--primary); border-color: rgba(0, 212, 255, 0.3);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <span class="text-sm">تأكيد طلب السيرفر</span>
+      </div>
+      <h1 class="text-4xl md:text-5xl font-bold mb-4 text-gradient">أكمل بيانات طلب السيرفر</h1>
+      <p class="max-w-2xl mx-auto muted">
+        راجع إعدادات السيرفر ثم أرسل الطلب. سنتواصل معك لتأكيد المواصفات والدفع بالجنيه المصري.
+      </p>
+    </section>
+
+    <section class="container order-grid px-4 pb-16">
+      <!-- Summary -->
+      <div class="card glass-subtle">
+        <div class="card-header">
+          <h2 class="card-title">ملخص الإعداد</h2>
+          <p class="card-description">القيم يمكن تعديلها قبل التأكيد النهائي.</p>
+        </div>
+
+        <div class="summary-list">
+          <div><span>المعالج (vCPU)</span><span id="summary-cpu">-</span></div>
+          <div><span>الذاكرة (RAM)</span><span id="summary-ram">-</span></div>
+          <div><span>التخزين (NVMe)</span><span id="summary-storage">-</span></div>
+          <div><span>فترة الفوترة</span><span id="summary-billing">-</span></div>
+          <div><span>Firewall</span><span id="summary-firewall">-</span></div>
+          <div><span>Load Balancer</span><span id="summary-loadbalancer">-</span></div>
+          <div><span>نظام التشغيل</span><span id="summary-os">-</span></div>
+        </div>
+
+        <div class="mt-6">
+          <div class="text-sm muted mb-1">السعر الشهري</div>
+          <div class="text-3xl font-bold text-gradient" id="summary-monthly">-</div>
+          <div class="mt-4 flex justify-between items-center">
+            <div>
+              <div class="text-sm muted">السعر الكلي</div>
+              <div class="text-2xl font-bold" id="summary-total">-</div>
+            </div>
+            <div class="text-sm" id="summary-discount" style="color: var(--neon-green);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="card glass-subtle">
+        <div class="card-header">
+          <h2 class="card-title">بيانات التواصل</h2>
+          <p class="card-description">املأ بياناتك وسنتواصل لتأكيد الطلب.</p>
+        </div>
+
+        <form id="order-form" class="form-grid">
+          <div>
+            <label class="text-sm muted block mb-2">الاسم الكامل</label>
+            <input type="text" class="input" name="name" required>
+          </div>
+          <div>
+            <label class="text-sm muted block mb-2">البريد الإلكتروني</label>
+            <input type="email" class="input" name="email" required>
+          </div>
+          <div>
+            <label class="text-sm muted block mb-2">رقم الهاتف</label>
+            <input type="tel" class="input" name="phone" placeholder="01XXXXXXXXX" required>
+          </div>
+          <div>
+            <label class="text-sm muted block mb-2">الشركة (اختياري)</label>
+            <input type="text" class="input" name="company">
+          </div>
+          <div class="full">
+            <label class="text-sm muted block mb-2">ملاحظات إضافية</label>
+            <textarea class="input" name="notes" rows="4" placeholder="أي متطلبات خاصة أو نظام تشغيل مفضل"></textarea>
+          </div>
+          <div class="full">
+            <label class="text-sm muted block mb-2">طريقة الدفع المفضلة</label>
+            <select class="input" name="payment" id="payment-method" required>
+              <option value="Visa/MasterCard">Visa / MasterCard</option>
+              <option value="Vodafone Cash">Vodafone Cash</option>
+              <option value="Fawry Pay">Fawry Pay</option>
+            </select>
+          </div>
+          <div class="full flex justify-between items-center mt-2">
+            <a href="index.html#pricing" class="btn btn-ghost">العودة لحاسبة الأسعار</a>
+            <button type="submit" class="btn btn-primary btn-lg">إرسال الطلب</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Payment Methods -->
+      <div class="card glass-subtle md:col-span-2 mt-6">
+        <div class="card-header">
+          <h2 class="card-title">طرق الدفع المتاحة</h2>
+          <p class="card-description">اختر الوسيلة الأنسب لك عند تأكيد الطلب.</p>
+        </div>
+        <div class="flex flex-wrap gap-3 items-center">
+          <span class="badge" style="background: rgba(0,212,255,0.12); color: var(--primary); border: 1px solid rgba(0,212,255,0.2);">Visa / MasterCard</span>
+          <span class="badge" style="background: rgba(168,85,247,0.12); color: var(--secondary); border: 1px solid rgba(168,85,247,0.2);">Vodafone Cash</span>
+          <span class="badge" style="background: rgba(34,197,94,0.12); color: var(--neon-green); border: 1px solid rgba(34,197,94,0.2);">Fawry Pay</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+
+    const config = {
+      cpu: parseInt(params.get('cpu') || '2', 10),
+      ram: parseInt(params.get('ram') || '4', 10),
+      storage: parseInt(params.get('storage') || '50', 10),
+      billing: params.get('billing') || '1',
+      priceMonthly: parseInt(params.get('priceMonthly') || '0', 10),
+      priceTotal: parseInt(params.get('priceTotal') || '0', 10),
+      discount: parseInt(params.get('discount') || '0', 10),
+      firewall: params.get('firewall') === '1',
+      loadBalancer: params.get('loadBalancer') === '1',
+      os: params.get('os') || 'linux-ubuntu'
+    };
+
+    const pricing = {
+      cpu: 150,
+      ram: 100,
+      storage: 10,
+      firewall: 300,
+      loadBalancer: 400,
+      osLicenses: {
+        'linux-ubuntu': 0,
+        'linux-debian': 0,
+        'windows-2019': 350,
+        'windows-2022': 400
+      }
+    };
+    const discounts = { '12': 0.10, '24': 0.20, '36': 0.30 };
+
+    const formatNumber = (num) => num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    const formatPrice = (num) => `${formatNumber(Math.round(num))} ج.م`;
+    const formatOs = (os) => {
+      const map = {
+        'linux-ubuntu': 'Ubuntu 22.04 LTS',
+        'linux-debian': 'Debian 12',
+        'windows-2019': 'Windows Server 2019',
+        'windows-2022': 'Windows Server 2022'
+      };
+      return map[os] || os;
+    };
+
+    const calculateFallback = () => {
+      const base = (config.cpu * pricing.cpu) + (config.ram * pricing.ram) + (config.storage * pricing.storage);
+      const discountRate = discounts[config.billing] || 0;
+      const extras =
+        (config.firewall ? pricing.firewall : 0) +
+        (config.loadBalancer ? pricing.loadBalancer : 0) +
+        (pricing.osLicenses[config.os] || 0);
+
+      const monthly = (base * (1 - discountRate)) + extras;
+      const total = monthly * parseInt(config.billing, 10);
+      return { monthly, total, discountRate, extras };
+    };
+
+    const setSummary = () => {
+      document.getElementById('summary-cpu').textContent = `${config.cpu} vCPU`;
+      document.getElementById('summary-ram').textContent = `${config.ram} GB`;
+      document.getElementById('summary-storage').textContent = `${config.storage} GB NVMe`;
+      document.getElementById('summary-billing').textContent = config.billing === '1' ? 'شهري' : `${config.billing} شهر`;
+      document.getElementById('summary-firewall').textContent = config.firewall ? 'مفعّل' : 'غير مفعّل';
+      document.getElementById('summary-loadbalancer').textContent = config.loadBalancer ? 'مفعّل' : 'غير مفعّل';
+      document.getElementById('summary-os').textContent = formatOs(config.os);
+
+      let monthly = config.priceMonthly;
+      let total = config.priceTotal;
+      let discountRate = config.discount / 100;
+
+      if (!monthly || !total) {
+        const calc = calculateFallback();
+        monthly = calc.monthly;
+        total = calc.total;
+        discountRate = calc.discountRate;
+      }
+
+      document.getElementById('summary-monthly').textContent = formatPrice(monthly);
+      document.getElementById('summary-total').textContent = formatPrice(total);
+
+      const discountEl = document.getElementById('summary-discount');
+      discountEl.textContent = discountRate > 0 ? `خصم ${Math.round(discountRate * 100)}% مطبق` : '';
+    };
+
+    document.getElementById('order-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(e.target);
+      const lines = [
+        'طلب سيرفر جديد:',
+        `CPU: ${config.cpu} vCPU`,
+        `RAM: ${config.ram} GB`,
+        `Storage: ${config.storage} GB`,
+        `Billing: ${config.billing} شهر`,
+        `Firewall: ${config.firewall ? 'مفعّل' : 'غير مفعّل'}`,
+        `Load Balancer: ${config.loadBalancer ? 'مفعّل' : 'غير مفعّل'}`,
+        `OS: ${formatOs(config.os)}`,
+        `سعر شهري: ${document.getElementById('summary-monthly').textContent}`,
+        `سعر كلي: ${document.getElementById('summary-total').textContent}`,
+        '',
+        `الاسم: ${formData.get('name')}`,
+        `البريد: ${formData.get('email')}`,
+        `الهاتف: ${formData.get('phone')}`,
+        `الشركة: ${formData.get('company') || '-'}`,
+        `طريقة الدفع: ${formData.get('payment')}`,
+        `ملاحظات: ${formData.get('notes') || '-'}`,
+      ].join('\\n');
+
+      const waNumber = '201212332993';
+      const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(lines)}`;
+      window.open(waUrl, '_blank');
+
+      const mailTo = `mailto:AhmedAshry.hh@gmail.com?subject=${encodeURIComponent('طلب سيرفر جديد')}&body=${encodeURIComponent(lines)}`;
+      window.location.href = mailTo;
+
+      // Store order locally for admin dashboard
+      try {
+        const orders = JSON.parse(localStorage.getItem('orderHistory') || '[]');
+        const now = new Date();
+        const cleanPrice = (text) => {
+          const num = parseFloat(String(text).replace(/[^0-9.]/g, ''));
+          return isNaN(num) ? 0 : num;
+        };
+        orders.push({
+          id: `ORD-${Date.now()}`,
+          createdAt: now.toISOString(),
+          cpu: config.cpu,
+          ram: config.ram,
+          storage: config.storage,
+          billing: config.billing,
+          firewall: config.firewall,
+          loadBalancer: config.loadBalancer,
+          os: config.os,
+          priceMonthly: cleanPrice(document.getElementById('summary-monthly').textContent),
+          priceTotal: cleanPrice(document.getElementById('summary-total').textContent),
+          name: formData.get('name'),
+          email: formData.get('email'),
+          phone: formData.get('phone'),
+          company: formData.get('company') || '-',
+          notes: formData.get('notes') || '-',
+          payment: formData.get('payment')
+        });
+        localStorage.setItem('orderHistory', JSON.stringify(orders));
+      } catch (err) {
+        console.error('Saving order locally failed', err);
+      }
+    });
+
+    setSummary();
+  </script>
+</body>
+</html>

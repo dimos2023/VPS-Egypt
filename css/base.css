@@ -1,0 +1,205 @@
+/* Base CSS - Reset + Variables + Fonts */
+
+/* CSS Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Design Tokens - Dark Neon Theme */
+  --radius: 0.625rem;
+
+  /* Background colors - Dark mode */
+  --background: #1a1a2e;
+  --foreground: #f0f0f0;
+
+  /* Surface colors */
+  --card: #16213e;
+  --card-foreground: #f0f0f0;
+  --popover: #16213e;
+  --popover-foreground: #f0f0f0;
+
+  /* Primary colors - Cyan neon */
+  --primary: #00d4ff;
+  --primary-foreground: #1a1a2e;
+  --primary-glow: rgba(0, 212, 255, 0.3);
+
+  /* Secondary colors - Purple neon */
+  --secondary: #a855f7;
+  --secondary-foreground: #f0f0f0;
+  --secondary-glow: rgba(168, 85, 247, 0.3);
+
+  /* Muted colors */
+  --muted: #1e3a5f;
+  --muted-foreground: #6b7280;
+
+  /* Accent colors */
+  --accent: #1e3a5f;
+  --accent-foreground: #f0f0f0;
+
+  /* Destructive */
+  --destructive: #ef4444;
+  --destructive-foreground: #f0f0f0;
+
+  /* Border and Input */
+  --border: #374151;
+  --input: #1e3a5f;
+
+  /* Neon colors */
+  --neon-cyan: #00d4ff;
+  --neon-purple: #a855f7;
+  --neon-blue: #3b82f6;
+  --neon-green: #22c55e;
+
+  /* Glassmorphism */
+  --glass-bg: rgba(22, 33, 62, 0.6);
+  --glass-border: rgba(55, 65, 81, 0.3);
+  --glass-blur: 20px;
+
+  /* Animation durations */
+  --duration-fast: 150ms;
+  --duration-normal: 220ms;
+  --duration-slow: 300ms;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+}
+
+/* Light mode (optional - disabled by default) */
+.light {
+  --background: #ffffff;
+  --foreground: #1a1a2e;
+  --card: #f9fafb;
+  --card-foreground: #1a1a2e;
+  --popover: #f9fafb;
+  --popover-foreground: #1a1a2e;
+  --primary: #0ea5e9;
+  --primary-foreground: #ffffff;
+  --secondary: #9333ea;
+  --secondary-foreground: #ffffff;
+  --muted: #f3f4f6;
+  --muted-foreground: #6b7280;
+  --accent: #f3f4f6;
+  --accent-foreground: #1a1a2e;
+  --destructive: #dc2626;
+  --border: #e5e7eb;
+  --input: #e5e7eb;
+  --glass-bg: rgba(249, 250, 251, 0.6);
+  --glass-border: rgba(229, 231, 235, 0.3);
+}
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--background);
+  color: var(--foreground);
+  line-height: 1.6;
+  direction: rtl;
+  text-align: right;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); }
+h2 { font-size: clamp(2rem, 4vw, 2.5rem); }
+h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
+h4 { font-size: 1.25rem; }
+h5 { font-size: 1.125rem; }
+h6 { font-size: 1rem; }
+
+p {
+  margin-bottom: 1rem;
+}
+
+/* Links */
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color var(--duration-normal);
+}
+
+a:hover {
+  color: var(--secondary);
+}
+
+/* Images */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Buttons base */
+button {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+/* Lists */
+ul, ol {
+  list-style: none;
+}
+
+/* Form elements */
+input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Selection */
+::selection {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* Focus visible */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}

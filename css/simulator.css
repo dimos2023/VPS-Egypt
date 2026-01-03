@@ -1,0 +1,395 @@
+/* Simulator CSS - Server simulator specific styles */
+
+.simulator-container {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  background: linear-gradient(135deg, var(--background), var(--card), var(--background));
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+}
+
+/* Grid background */
+.simulator-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.simulator-grid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Background glow */
+.simulator-glow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.simulator-glow-1 {
+  position: absolute;
+  top: 25%;
+  left: 25%;
+  width: 384px;
+  height: 384px;
+  background: var(--primary-glow);
+  border-radius: 50%;
+  filter: blur(60px);
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.simulator-glow-2 {
+  position: absolute;
+  bottom: 25%;
+  right: 25%;
+  width: 384px;
+  height: 384px;
+  background: var(--secondary-glow);
+  border-radius: 50%;
+  filter: blur(60px);
+  animation: pulse-glow 3s ease-in-out infinite;
+  animation-delay: 1.5s;
+}
+
+/* Connection lines SVG */
+.simulator-connections {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Simulator components layer */
+.simulator-components {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+}
+
+/* Individual simulator node */
+.simulator-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: all var(--duration-normal);
+}
+
+.simulator-node-circle {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  border: 2px solid var(--border);
+  transition: all var(--duration-normal);
+}
+
+.simulator-node:hover .simulator-node-circle {
+  border-color: rgba(0, 212, 255, 0.5);
+  transform: scale(1.05);
+}
+
+.simulator-node.active .simulator-node-circle {
+  border-color: var(--primary);
+  transform: scale(1.1);
+  box-shadow: 0 0 20px var(--primary-glow);
+}
+
+.simulator-node-icon {
+  transition: color var(--duration-normal);
+}
+
+.simulator-node:hover .simulator-node-icon,
+.simulator-node.active .simulator-node-icon {
+  color: var(--primary);
+}
+
+.simulator-node-icon-firewall {
+  color: var(--secondary);
+}
+
+.simulator-node-icon-database {
+  color: var(--secondary);
+}
+
+/* Status indicator */
+.simulator-status {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--background);
+}
+
+.simulator-status.active {
+  background: var(--neon-green);
+  box-shadow: 0 0 8px var(--neon-green);
+}
+
+.simulator-status.attacking {
+  background: var(--destructive);
+  animation: pulse 1s infinite;
+}
+
+/* Node glow when active */
+.simulator-node-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  background: var(--primary-glow);
+  opacity: 0;
+  transition: opacity var(--duration-normal);
+}
+
+.simulator-node.active .simulator-node-glow {
+  opacity: 1;
+  filter: blur(20px);
+}
+
+/* Node label */
+.simulator-label {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: var(--space-2);
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+/* Tooltip panel */
+.simulator-tooltip {
+  position: absolute;
+  bottom: var(--space-8);
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 2rem);
+  max-width: 28rem;
+  padding: var(--space-6);
+  border-radius: var(--radius);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  box-shadow: 0 0 20px var(--primary-glow);
+  z-index: 10;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--duration-normal);
+}
+
+.simulator-tooltip.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.simulator-tooltip-content {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.simulator-tooltip-icon {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.simulator-tooltip-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: var(--space-2);
+}
+
+.simulator-tooltip-text {
+  font-size: 0.875rem;
+  color: rgba(240, 240, 240, 0.8);
+  line-height: 1.6;
+}
+
+/* Legend */
+.simulator-legend {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: 0.75rem;
+  color: rgba(240, 240, 240, 0.6);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius);
+}
+
+.simulator-legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.simulator-legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.simulator-legend-dot.normal {
+  background: var(--primary);
+  box-shadow: 0 0 8px var(--primary);
+}
+
+.simulator-legend-dot.attack {
+  background: var(--destructive);
+  box-shadow: 0 0 8px var(--destructive);
+}
+
+.simulator-legend-dot.active {
+  background: var(--neon-green);
+  box-shadow: 0 0 8px var(--neon-green);
+}
+
+/* Simulation status indicator */
+.simulator-status-indicator {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.75rem;
+  color: var(--primary);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.simulator-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  animation: pulse 2s infinite;
+}
+
+/* Data packets */
+.data-packet {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 10px var(--primary);
+  z-index: 2;
+  top: 50%;
+  left: 10%;
+  transform: translateY(-50%);
+  animation: data-flow 6s linear infinite;
+}
+
+/* Attack packets */
+.attack-packet {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--destructive);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.25rem;
+  z-index: 2;
+  animation: attack-flow 2s linear forwards;
+}
+
+.attack-packet.blocked {
+  background: rgba(239, 68, 68, 0.5);
+  transform: scale(0);
+  transition: all 0.3s;
+}
+
+/* Blocked attacks counter */
+.blocked-attacks {
+  position: absolute;
+  top: var(--space-4);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: rgba(34, 197, 94, 0.2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  z-index: 5;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--neon-green);
+}
+
+/* Vulnerable warning */
+.vulnerable-warning {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  right: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: rgba(239, 68, 68, 0.2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  z-index: 5;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--destructive);
+  animation: pulse 1s infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .simulator-container {
+    height: 400px;
+  }
+
+  .simulator-node-circle {
+    width: 60px;
+    height: 60px;
+  }
+
+  .simulator-label {
+    font-size: 0.75rem;
+  }
+
+  .simulator-tooltip {
+    width: calc(100% - 1rem);
+    padding: var(--space-4);
+  }
+
+  .simulator-legend,
+  .simulator-status-indicator {
+    font-size: 0.625rem;
+    padding: var(--space-1) var(--space-2);
+  }
+}

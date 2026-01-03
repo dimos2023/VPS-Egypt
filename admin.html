@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة تحكم الادمن | VPS مصر</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    body {
+      min-height: 100vh;
+      background: radial-gradient(100% 60% at 50% 0%, rgba(0, 212, 255, 0.12), transparent 45%),
+                  linear-gradient(140deg, #0f172a 0%, #0b1224 45%, #0c1327 100%);
+    }
+    .stat-value { font-size: 1.8rem; font-weight: 700; }
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .table th, .table td {
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      color: rgba(240,240,240,0.85);
+    }
+    .table th { color: rgba(240,240,240,0.6); font-weight: 600; }
+    .badge-soft {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,212,255,0.2);
+      background: rgba(0,212,255,0.08);
+      color: rgba(240,240,240,0.85);
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container px-4 py-10">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <div class="text-sm" style="color: rgba(240,240,240,0.7);">لوحة التحكم</div>
+        <h1 class="text-3xl md:text-4xl font-bold text-gradient">إحصائيات وطلبات VPS</h1>
+      </div>
+      <a href="index.html" class="btn btn-ghost inline-flex items-center gap-2">العودة للموقع</a>
+    </div>
+
+    <!-- Top stats -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div class="card glass-subtle">
+        <div class="text-sm" style="color: rgba(240,240,240,0.6);">الزيارات الكلية</div>
+        <div class="stat-value text-gradient" id="stat-visits">0</div>
+        <div class="text-xs" style="color: rgba(240,240,240,0.6);">يشمل مصر وخارجها</div>
+      </div>
+      <div class="card glass-subtle">
+        <div class="text-sm" style="color: rgba(240,240,240,0.6);">زوار مصر</div>
+        <div class="stat-value" id="stat-eg">0</div>
+        <div class="text-xs" style="color: rgba(240,240,240,0.6);">مبني على المنطقة الزمنية</div>
+      </div>
+      <div class="card glass-subtle">
+        <div class="text-sm" style="color: rgba(240,240,240,0.6);">عدد الطلبات</div>
+        <div class="stat-value" id="stat-orders">0</div>
+        <div class="text-xs" style="color: rgba(240,240,240,0.6);">طلب مسجل محليًا</div>
+      </div>
+      <div class="card glass-subtle">
+        <div class="text-sm" style="color: rgba(240,240,240,0.6);">إجمالي التحويلات (ج.م)</div>
+        <div class="stat-value" id="stat-revenue">0</div>
+        <div class="text-xs" style="color: rgba(240,240,240,0.6);">إجمالي الأسعار الكلية</div>
+      </div>
+    </div>
+
+    <!-- Middle stats -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <div class="card glass-subtle">
+        <div class="text-sm" style="color: rgba(240,240,240,0.6);">التوزيع الجغرافي</div>
+        <div class="flex items-center gap-3 mt-3">
+          <span class="badge-soft" id="stat-eg-pct">مصر 0%</span>
+          <span class="badge-soft" id="stat-global-pct" style="border-color: rgba(168,85,247,0.3); background: rgba(168,85,247,0.08);">خارج مصر 0%</span>
+        </div>
+      </div>
+      <div class="card glass-subtle">
+        <div class="text-sm" style="color: rgba(240,240,240,0.6);">طرق الدفع</div>
+        <div class="space-y-2 mt-3 text-sm" style="color: rgba(240,240,240,0.85);">
+          <div class="flex justify-between"><span>Visa / MasterCard</span><span id="stat-pay-visa">0</span></div>
+          <div class="flex justify-between"><span>Vodafone Cash</span><span id="stat-pay-voda">0</span></div>
+          <div class="flex justify-between"><span>Fawry Pay</span><span id="stat-pay-fawry">0</span></div>
+        </div>
+      </div>
+      <div class="card glass-subtle">
+        <div class="text-sm" style="color: rgba(240,240,240,0.6);">عدد السيرفرات المؤجرة</div>
+        <div class="stat-value" id="stat-servers">0</div>
+        <div class="text-xs" style="color: rgba(240,240,240,0.6);">يعتمد على عدد الطلبات</div>
+      </div>
+    </div>
+
+    <!-- Orders Table -->
+    <div class="card glass-subtle">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="card-title mb-1">الطلبات الأخيرة</h3>
+          <p class="card-description">بيانات مخزنة محليًا من طلبات المستخدمين.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" id="btn-clear-orders">مسح البيانات المحلية</button>
+      </div>
+      <div class="overflow-auto">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>الطلب</th>
+              <th>العميل</th>
+              <th>الدفع</th>
+              <th>السعر الكلي (ج.م)</th>
+              <th>التاريخ</th>
+            </tr>
+          </thead>
+          <tbody id="orders-body">
+            <tr><td colspan="5" style="text-align:center; color: rgba(240,240,240,0.6);">لا توجد طلبات بعد.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const formatNumber = (num) => Number(num || 0).toLocaleString('ar-EG');
+    const loadOrders = () => {
+      try {
+        return JSON.parse(localStorage.getItem('orderHistory') || '[]');
+      } catch (e) {
+        console.error('Failed to parse orders', e);
+        return [];
+      }
+    };
+
+    const loadAnalytics = () => {
+      try {
+        return JSON.parse(localStorage.getItem('visitorAnalytics') || '{"total":0,"eg":0,"global":0}');
+      } catch {
+        return { total: 0, eg: 0, global: 0 };
+      }
+    };
+
+    const renderStats = () => {
+      const orders = loadOrders();
+      const analytics = loadAnalytics();
+      const revenue = orders.reduce((sum, o) => sum + (Number(o.priceTotal) || 0), 0);
+      const payments = { 'Visa/MasterCard': 0, 'Vodafone Cash': 0, 'Fawry Pay': 0 };
+      orders.forEach(o => { if (payments[o.payment] !== undefined) payments[o.payment]++; });
+
+      document.getElementById('stat-visits').textContent = formatNumber(analytics.total);
+      document.getElementById('stat-eg').textContent = formatNumber(analytics.eg);
+      document.getElementById('stat-orders').textContent = formatNumber(orders.length);
+      document.getElementById('stat-revenue').textContent = formatNumber(revenue);
+      document.getElementById('stat-servers').textContent = formatNumber(orders.length);
+      document.getElementById('stat-pay-visa').textContent = payments['Visa/MasterCard'];
+      document.getElementById('stat-pay-voda').textContent = payments['Vodafone Cash'];
+      document.getElementById('stat-pay-fawry').textContent = payments['Fawry Pay'];
+
+      const egPct = analytics.total ? Math.round((analytics.eg / analytics.total) * 100) : 0;
+      const glPct = analytics.total ? 100 - egPct : 0;
+      document.getElementById('stat-eg-pct').textContent = `مصر ${egPct}%`;
+      document.getElementById('stat-global-pct').textContent = `خارج مصر ${glPct}%`;
+
+      const tbody = document.getElementById('orders-body');
+      tbody.innerHTML = '';
+      if (!orders.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color: rgba(240,240,240,0.6);">لا توجد طلبات بعد.</td></tr>';
+      } else {
+        orders.slice(-20).reverse().forEach(order => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${order.id}</td>
+            <td>${order.name} <div style="font-size: 0.75rem; color: rgba(240,240,240,0.6);">${order.email}</div></td>
+            <td>${order.payment || '-'}</td>
+            <td>${formatNumber(order.priceTotal)} ج.م</td>
+            <td>${new Date(order.createdAt || Date.now()).toLocaleString('ar-EG')}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+    };
+
+    document.getElementById('btn-clear-orders').addEventListener('click', () => {
+      localStorage.removeItem('orderHistory');
+      renderStats();
+    });
+
+    renderStats();
+  </script>
+</body>
+</html>
