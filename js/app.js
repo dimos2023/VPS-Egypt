@@ -1,4 +1,4 @@
-﻿/* App.js - Main entry point */
+/* App.js - Main entry point */
 
 import toast from './core/toast.js';
 import './pages/home.js';
@@ -24,44 +24,35 @@ function trackVisitor() {
 
 // Wait for DOM to be ready
 document.addEventListener('DOMContentLoaded', () => {
-  console.log('VPS Egypt Website Initialized');
+  console.log('INFRAWISE Website Initialized');
   console.log('Loading: Home Page');
 
   trackVisitor();
 
-  // Check for reduced motion preference
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Apply reduced motion class if needed
   if (prefersReducedMotion) {
     document.documentElement.classList.add('reduced-motion');
   }
 
-  // Initialize smooth scroll for anchor links
   initSmoothScroll();
-
-  // Initialize mobile menu if needed
   initMobileMenu();
 
-  // Show welcome toast
   setTimeout(() => {
-    toast.info('مرحباً بك في VPS مصر! خوادم مُدارة بالكامل بالجنيه المصري');
-  }, 1000);
+    toast.info('Welcome to INFRAWISE — your end-to-end IT partner.');
+  }, 900);
 
-  // Handle page visibility
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') {
       console.log('Page is visible');
     }
   });
 
-  // Handle online/offline status
   window.addEventListener('online', () => {
-    toast.success('اتصالك بالإنترنت معاد', 'متصل');
+    toast.success('Connection restored', 'Online');
   });
 
   window.addEventListener('offline', () => {
-    toast.warning('أنت غير متصل بالإنترنت', 'غير متصل');
+    toast.warning('You are offline. Some features may be limited.', 'Offline');
   });
 });
 
@@ -117,31 +108,6 @@ function initMobileMenu() {
       menu.classList.remove('active');
     });
   });
-}
-
-/**
- * Utility to load page content dynamically
- */
-export function loadPage(pageName) {
-  // This can be expanded to implement SPA navigation
-  console.log(`Loading page: ${pageName}`);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-/**
- * Show loading state
- */
-export function showLoading(element) {
-  if (!element) return;
-  element.classList.add('loading');
-}
-
-/**
- * Hide loading state
- */
-export function hideLoading(element) {
-  if (!element) return;
-  element.classList.remove('loading');
 }
 
 // Export for global access

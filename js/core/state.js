@@ -1,57 +1,41 @@
-/* State Management - Global state */
+/* State Management - Global state for INFRAWISE */
 
 const state = {
-  // Current page
   currentPage: 'home',
 
-  // VPS configuration
-  vpsConfig: {
-    cpu: 2,
-    ram: 4,
-    storage: 50,
-    billingCycle: '1',
-    firewall: true,
-    loadBalancer: false,
-    os: 'linux-ubuntu'
+  builder: {
+    users: 50,
+    servers: 6,
+    securityTier: 'premium',
+    supportTier: 'pro',
+    monitoring: true,
+    compliance: true
   },
 
-  // Pricing
   pricing: {
-    cpu: 150,    // EGP per vCPU per month
-    ram: 100,    // EGP per GB RAM per month
-    storage: 10,  // EGP per GB storage per month
-    firewall: 300,      // EGP per month
-    loadBalancer: 400,  // EGP per month
-    osLicenses: {
-      'linux-ubuntu': 0,
-      'linux-debian': 0,
-      'windows-2019': 350,
-      'windows-2022': 400
-    }
+    supportTiers: {
+      essential: { base: 3000, perUser: 20, perServer: 180 },
+      pro: { base: 5200, perUser: 32, perServer: 320 },
+      enterprise: { base: 8800, perUser: 45, perServer: 520 }
+    },
+    securityTiers: {
+      standard: 800,
+      premium: 1500,
+      advanced: 2400
+    },
+    monitoring: 1200,
+    compliance: 1800,
+    annualDiscount: 0.15
   },
 
-  // Discounts
-  discounts: {
-    '12': 0.10,  // 10% off for 12 months
-    '24': 0.20,  // 20% off for 24 months
-    '36': 0.30   // 30% off for 36 months
-  },
-
-  // UI state
   ui: {
-    ddosProtection: true,
-    attacksBlocked: 0,
-    activeAttacks: [],
-    showSimulatorTooltip: false,
-    activeSimulatorNode: null
+    alerts: [],
+    activeNode: null
   }
 };
 
-// State getters and setters
 export const getState = (key) => {
-  if (key) {
-    return state[key];
-  }
+  if (key) return state[key];
   return state;
 };
 
@@ -65,43 +49,35 @@ export const updateState = (key, updates) => {
   return state[key];
 };
 
-export const calculatePrice = () => {
-  const { cpu, ram, storage, billingCycle } = state.vpsConfig;
-  const { cpu: cpuPrice, ram: ramPrice, storage: storagePrice, firewall, loadBalancer, osLicenses } = state.pricing;
+export const calculateBuilderEstimate = () => {
+  const { users, servers, securityTier, supportTier, monitoring, compliance } = state.builder;
+  const { supportTiers, securityTiers, monitoring: monPrice, compliance: compPrice } = state.pricing;
 
-  const resourcePrice = (cpu * cpuPrice) + (ram * ramPrice) + (storage * storagePrice);
-  const discount = state.discounts[billingCycle] || 0;
-  const resourceMonthly = resourcePrice * (1 - discount);
-  const discountMultiplier = 1 - discount;
+  const support = supportTiers[supportTier];
+  const security = securityTiers[securityTier] || 0;
 
-  const extrasMonthly =
-    (state.vpsConfig.firewall ? firewall : 0) +
-    (state.vpsConfig.loadBalancer ? loadBalancer : 0) +
-    (osLicenses[state.vpsConfig.os] || 0);
+  const supportTotal = support.base + (support.perUser * users) + (support.perServer * servers);
+  const addons = (monitoring ? monPrice : 0) + (compliance ? compPrice : 0) + security;
 
-  const monthlyPrice = resourceMonthly + extrasMonthly;
-  const totalPrice = monthlyPrice * parseInt(billingCycle);
+  const monthly = supportTotal + addons;
+  const annual = monthly * 12 * (1 - state.pricing.annualDiscount);
 
   return {
-    resourcePrice,
-    resourceMonthly,
-    extrasMonthly,
-    monthlyPrice,
-    totalPrice,
-    discount,
-    discountAmount: resourcePrice * parseInt(billingCycle) * discount,
+    monthly,
+    annual,
+    addons,
+    discount: state.pricing.annualDiscount,
     breakdown: {
-      cpu: cpu * cpuPrice * discountMultiplier,
-      ram: ram * ramPrice * discountMultiplier,
-      storage: storage * storagePrice * discountMultiplier,
-      firewall: state.vpsConfig.firewall ? firewall : 0,
-      loadBalancer: state.vpsConfig.loadBalancer ? loadBalancer : 0,
-      os: osLicenses[state.vpsConfig.os] || 0
+      supportBase: support.base,
+      perUser: support.perUser * users,
+      perServer: support.perServer * servers,
+      security,
+      monitoring: monitoring ? monPrice : 0,
+      compliance: compliance ? compPrice : 0
     }
   };
 };
 
-// Expose calculator on state for modules expecting it there
-state.calculatePrice = calculatePrice;
+state.calculateBuilderEstimate = calculateBuilderEstimate;
 
 export default state;

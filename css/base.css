@@ -1,5 +1,7 @@
 /* Base CSS - Reset + Variables + Fonts */
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cairo:wght@500;600;700&display=swap');
+
 /* CSS Reset */
 * {
   margin: 0;
@@ -8,60 +10,51 @@
 }
 
 :root {
-  /* Design Tokens - Dark Neon Theme */
-  --radius: 0.625rem;
+  /* Design Tokens - INFRAWISE Cyber Enterprise */
+  --radius: 0.75rem;
 
-  /* Background colors - Dark mode */
-  --background: #1a1a2e;
-  --foreground: #f0f0f0;
+  /* Palette */
+  --background: #0f172a;
+  --background-2: #0b1220;
+  --foreground: #e5e7eb;
 
-  /* Surface colors */
-  --card: #16213e;
-  --card-foreground: #f0f0f0;
-  --popover: #16213e;
-  --popover-foreground: #f0f0f0;
+  --card: #1e293b;
+  --card-foreground: #e5e7eb;
+  --popover: #1f2937;
+  --popover-foreground: #e5e7eb;
 
-  /* Primary colors - Cyan neon */
-  --primary: #00d4ff;
-  --primary-foreground: #1a1a2e;
-  --primary-glow: rgba(0, 212, 255, 0.3);
+  --primary: #38bdf8;
+  --primary-foreground: #0b1220;
+  --primary-glow: rgba(56, 189, 248, 0.35);
 
-  /* Secondary colors - Purple neon */
-  --secondary: #a855f7;
-  --secondary-foreground: #f0f0f0;
-  --secondary-glow: rgba(168, 85, 247, 0.3);
+  --secondary: #1e293b;
+  --secondary-foreground: #e5e7eb;
+  --secondary-glow: rgba(30, 41, 59, 0.5);
 
-  /* Muted colors */
-  --muted: #1e3a5f;
-  --muted-foreground: #6b7280;
+  --muted: #111827;
+  --muted-foreground: #94a3b8;
 
-  /* Accent colors */
-  --accent: #1e3a5f;
-  --accent-foreground: #f0f0f0;
+  --accent: #1f2937;
+  --accent-foreground: #e5e7eb;
 
-  /* Destructive */
   --destructive: #ef4444;
-  --destructive-foreground: #f0f0f0;
+  --destructive-foreground: #0b1220;
 
-  /* Border and Input */
-  --border: #374151;
-  --input: #1e3a5f;
+  --success: #22c55e;
+  --warning: #f59e0b;
 
-  /* Neon colors */
-  --neon-cyan: #00d4ff;
-  --neon-purple: #a855f7;
-  --neon-blue: #3b82f6;
-  --neon-green: #22c55e;
+  --border: #243347;
+  --input: #1b2536;
 
   /* Glassmorphism */
-  --glass-bg: rgba(22, 33, 62, 0.6);
-  --glass-border: rgba(55, 65, 81, 0.3);
-  --glass-blur: 20px;
+  --glass-bg: rgba(23, 30, 46, 0.7);
+  --glass-border: rgba(56, 189, 248, 0.14);
+  --glass-blur: 22px;
 
   /* Animation durations */
-  --duration-fast: 150ms;
+  --duration-fast: 140ms;
   --duration-normal: 220ms;
-  --duration-slow: 300ms;
+  --duration-slow: 320ms;
 
   /* Spacing scale */
   --space-1: 0.25rem;
@@ -77,29 +70,6 @@
   --space-20: 5rem;
 }
 
-/* Light mode (optional - disabled by default) */
-.light {
-  --background: #ffffff;
-  --foreground: #1a1a2e;
-  --card: #f9fafb;
-  --card-foreground: #1a1a2e;
-  --popover: #f9fafb;
-  --popover-foreground: #1a1a2e;
-  --primary: #0ea5e9;
-  --primary-foreground: #ffffff;
-  --secondary: #9333ea;
-  --secondary-foreground: #ffffff;
-  --muted: #f3f4f6;
-  --muted-foreground: #6b7280;
-  --accent: #f3f4f6;
-  --accent-foreground: #1a1a2e;
-  --destructive: #dc2626;
-  --border: #e5e7eb;
-  --input: #e5e7eb;
-  --glass-bg: rgba(249, 250, 251, 0.6);
-  --glass-border: rgba(229, 231, 235, 0.3);
-}
-
 /* Base styles */
 html {
   scroll-behavior: smooth;
@@ -107,16 +77,16 @@ html {
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: 'Inter', 'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: var(--background);
+  background: radial-gradient(120% 120% at 15% 20%, rgba(56, 189, 248, 0.12), transparent 50%),
+              radial-gradient(80% 80% at 85% 10%, rgba(37, 99, 235, 0.12), transparent 45%),
+              linear-gradient(180deg, #0b1220 0%, #0f172a 60%, #0b1220 100%);
   color: var(--foreground);
-  line-height: 1.6;
-  direction: rtl;
-  text-align: right;
+  line-height: 1.7;
+  direction: ltr;
+  text-align: left;
 }
 
 /* Typography */
@@ -124,17 +94,19 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
   line-height: 1.2;
   margin-bottom: 1rem;
+  letter-spacing: -0.01em;
 }
 
-h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); }
-h2 { font-size: clamp(2rem, 4vw, 2.5rem); }
-h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
-h4 { font-size: 1.25rem; }
-h5 { font-size: 1.125rem; }
+h1 { font-size: clamp(2.75rem, 4.5vw, 3.75rem); }
+h2 { font-size: clamp(2.1rem, 3.6vw, 3rem); }
+h3 { font-size: clamp(1.6rem, 2.8vw, 2.25rem); }
+h4 { font-size: 1.3rem; }
+h5 { font-size: 1.1rem; }
 h6 { font-size: 1rem; }
 
 p {
   margin-bottom: 1rem;
+  color: var(--muted-foreground);
 }
 
 /* Links */
@@ -145,7 +117,7 @@ a {
 }
 
 a:hover {
-  color: var(--secondary);
+  color: #7dd3fc;
 }
 
 /* Images */
@@ -186,7 +158,7 @@ input, textarea, select {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--background);
+  background: var(--background-2);
 }
 
 ::-webkit-scrollbar-thumb {

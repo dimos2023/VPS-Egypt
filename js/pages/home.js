@@ -1,57 +1,41 @@
-﻿/* Home Page - Interactive Simulator and UI */
+/* Home Page - INFRAWISE interactive experience */
 
-import { smoothScroll, getElement, getElements, addClass, removeClass, formatPrice } from '../core/utils.js';
-import state from '../core/state.js';
+import { smoothScroll, getElement, getElements, addClass, removeClass, formatPrice, formatNumber } from '../core/utils.js';
+import state, { updateState, calculateBuilderEstimate } from '../core/state.js';
 import toast from '../core/toast.js';
 
 class HomePage {
   constructor() {
     this.simulator = null;
-    this.dataPackets = [];
-    this.attackInterval = null;
-    this.dataInterval = null;
+    this.packetInterval = null;
+    this.alertInterval = null;
     this.init();
   }
 
   init() {
     this.initSimulator();
-    this.initPricing();
-    this.initAnimations();
+    this.initBuilder();
+    this.initScrollAnimations();
     this.initEventListeners();
   }
 
-  /* ========== Server Simulator ========== */
-
+  /* ===================== Simulator ===================== */
   initSimulator() {
     this.simulator = getElement('simulator-container');
     if (!this.simulator) return;
 
-    this.startDataPackets();
-    this.startAttackSimulation();
-    this.initSimulatorNodes();
+    this.registerNodeEvents();
+    this.startDataFlow();
+    this.startAlertStream();
   }
 
-  initSimulatorNodes() {
+  registerNodeEvents() {
     const nodes = getElements('.simulator-node');
     nodes.forEach(node => {
-      node.addEventListener('click', (e) => this.handleNodeClick(e));
       node.addEventListener('mouseenter', (e) => this.handleNodeHover(e));
       node.addEventListener('mouseleave', () => this.hideTooltip());
+      node.addEventListener('click', (e) => this.handleNodeClick(e));
     });
-  }
-
-  handleNodeClick(e) {
-    const node = e.currentTarget;
-    const nodeId = node.dataset.nodeId;
-
-    // Remove active class from all nodes
-    getElements('.simulator-node').forEach(n => removeClass(n, 'active'));
-
-    // Add active class to clicked node
-    addClass(node, 'active');
-
-    // Show tooltip
-    this.showTooltip(nodeId);
   }
 
   handleNodeHover(e) {
@@ -60,343 +44,210 @@ class HomePage {
     this.showTooltip(nodeId);
   }
 
+  handleNodeClick(e) {
+    const node = e.currentTarget;
+    const nodeId = node.dataset.nodeId;
+
+    getElements('.simulator-node').forEach(n => removeClass(n, 'active'));
+    addClass(node, 'active');
+    this.showTooltip(nodeId);
+  }
+
   showTooltip(nodeId) {
     const tooltip = getElement('simulator-tooltip');
     const nodeData = this.getNodeData(nodeId);
-
     if (!tooltip || !nodeData) return;
 
-    // Update tooltip content
-    const title = tooltip.querySelector('.simulator-tooltip-title');
-    const text = tooltip.querySelector('.simulator-tooltip-text');
-    const icon = tooltip.querySelector('.simulator-tooltip-icon');
-
-    if (title) title.textContent = nodeData.title;
-    if (text) text.textContent = nodeData.description;
-    if (icon) icon.innerHTML = nodeData.icon;
-
+    tooltip.querySelector('.simulator-tooltip-title').textContent = nodeData.title;
+    tooltip.querySelector('.simulator-tooltip-text').textContent = nodeData.description;
+    tooltip.querySelector('.simulator-tooltip-icon').innerHTML = nodeData.icon;
     addClass(tooltip, 'active');
   }
 
   hideTooltip() {
     const tooltip = getElement('simulator-tooltip');
-    if (tooltip) {
-      removeClass(tooltip, 'active');
+    if (tooltip) removeClass(tooltip, 'active');
+  }
+
+  startDataFlow() {
+    this.packetInterval = setInterval(() => this.createPacket(), 1200);
+  }
+
+  createPacket() {
+    if (!this.simulator) return;
+    const packet = document.createElement('div');
+    packet.className = 'ecosystem-packet';
+    packet.style.animationDuration = `${5 + Math.random() * 3}s`;
+    this.simulator.appendChild(packet);
+
+    setTimeout(() => {
+      if (packet.parentNode) packet.remove();
+    }, 8000);
+  }
+
+  startAlertStream() {
+    this.alertInterval = setInterval(() => this.pushAlert(), 3500);
+  }
+
+  pushAlert() {
+    const alerts = [
+      { node: 'security', text: 'IDS flagged unusual traffic from WAN' },
+      { node: 'firewall', text: 'Firewall blocked port scan attempt' },
+      { node: 'monitoring', text: 'APM latency on app tier resolved' },
+      { node: 'application', text: 'New deploy validated across nodes' },
+      { node: 'network', text: 'QoS rerouted traffic to DR link' }
+    ];
+    const pick = alerts[Math.floor(Math.random() * alerts.length)];
+    const feed = getElement('alert-feed');
+    if (!feed) return;
+
+    const item = document.createElement('div');
+    item.className = 'alert-feed-item';
+    item.innerHTML = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" style="color: var(--primary);">
+        <path d="M13 16h-1v-4h-1M12 8h.01"></path>
+        <circle cx="12" cy="12" r="9"></circle>
+      </svg>
+      <strong>${pick.node.toUpperCase()}</strong>
+      <span>${pick.text}</span>
+    `;
+    feed.prepend(item);
+
+    // limit feed items
+    while (feed.children.length > 4) {
+      feed.removeChild(feed.lastChild);
+    }
+
+    // Pulse node
+    const node = document.querySelector(`[data-node-id="${pick.node}"]`);
+    if (node) {
+      addClass(node, 'alerting');
+      setTimeout(() => removeClass(node, 'alerting'), 1600);
     }
   }
 
   getNodeData(nodeId) {
     const data = {
-      'user': {
-        title: 'المستخدم',
-        description: 'المستخدم أو الزائر اللي بيجي على موقعك أو تطبيقك من أي مكان في العالم',
-        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>`
+      user: {
+        title: 'Users & Devices',
+        description: 'Employees, partners, and field teams requesting secure access.',
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>'
       },
-      'internet': {
-        title: 'الإنترنت',
-        description: 'الشبكة اللي بتوصل بينك وبين مستخدميك حول العالم',
-        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>`
+      network: {
+        title: 'Network Fabric',
+        description: 'WAN/LAN design, SD-WAN routing, QoS, and redundant uplinks.',
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"></path></svg>'
       },
-      'firewall': {
-        title: 'الجدار الناري (Firewall)',
-        description: 'الحماية اللي بتمنع الهجمات والوصول غير المصرح به لسيرفرك',
-        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>`
+      firewall: {
+        title: 'Firewall & IDS',
+        description: 'Policy-driven perimeter security with intrusion prevention & zero-trust rules.',
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>'
       },
-      'loadbalancer': {
-        title: 'موازن التحميل',
-        description: 'بتوزع الحمل على السيرفرات عشان المحافظة على أداء عالي ومستقر',
-        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>`
+      server: {
+        title: 'Compute Layer',
+        description: 'Managed VPS, bare-metal, and virtualized clusters with automated patching.',
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>'
       },
-      'server': {
-        title: 'سيرفر VPS',
-        description: 'سيرفر خاص افتراضي كامل الموارد بتكون مساحة خاصة بيك',
-        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>`
+      application: {
+        title: 'Applications',
+        description: 'Custom web & software delivery pipelines built in VS Code, CI/CD, clean code.',
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><rect x="3" y="3" width="18" height="14" rx="2"></rect><path d="M7 21h10"></path><path d="M9 17l-1 4"></path><path d="M15 17l1 4"></path></svg>'
       },
-      'database': {
-        title: 'قاعدة البيانات',
-        description: 'المكان اللي بيخزن كل بياناتك وبيانات عملائك بأمان',
-        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>`
+      monitoring: {
+        title: 'Monitoring & Observability',
+        description: 'Real-time telemetry, SLA dashboards, and proactive remediation workflows.',
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><polyline points="4 14 10 10 14 13 20 7"></polyline><polyline points="4 7 4 17 20 17"></polyline></svg>'
+      },
+      security: {
+        title: 'Security Alerts & SOC',
+        description: 'Managed SOC, runbooks, incident response, and penetration testing cadence.',
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>'
       }
     };
-
     return data[nodeId];
   }
 
-  startDataPackets() {
-    this.dataInterval = setInterval(() => {
-      this.createDataPacket();
-    }, 800);
-  }
-
-  createDataPacket() {
-    if (!this.simulator) return;
-
-    // Limit number of packets
-    const existingPackets = this.simulator.querySelectorAll('.data-packet');
-    if (existingPackets.length >= 5) {
-      return;
-    }
-
-    const packet = document.createElement('div');
-    packet.className = 'data-packet';
-    packet.style.animationDelay = `${this.dataPackets.length * 0.2}s`;
-    this.simulator.appendChild(packet);
-
-    // Remove after animation
-    setTimeout(() => {
-      if (packet.parentNode) {
-        packet.parentNode.removeChild(packet);
-      }
-    }, 6000);
-  }
-
-  startAttackSimulation() {
-    let showAttacks = false;
-
-    this.attackInterval = setInterval(() => {
-      showAttacks = !showAttacks;
-
-      if (showAttacks) {
-        this.createAttackPackets();
-      }
-    }, 4000);
-  }
-
-  createAttackPackets() {
-    if (!this.simulator || !state.ui.ddosProtection) return;
-
-    const attack = document.createElement('div');
-    attack.className = 'attack-packet';
-    attack.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`;
-    this.simulator.appendChild(attack);
-
-    // Check if attack should be blocked
-    setTimeout(() => {
-      if (state.ui.ddosProtection && attack.parentNode) {
-        addClass(attack, 'blocked');
-        state.ui.attacksBlocked++;
-        this.updateAttacksCounter();
-      }
-
-      setTimeout(() => {
-        if (attack.parentNode) {
-          attack.parentNode.removeChild(attack);
-        }
-      }, 500);
-    }, 1000);
-  }
-
-  updateAttacksCounter() {
-    const counter = getElement('attacks-counter');
-    if (counter) {
-      counter.textContent = state.ui.attacksBlocked;
-    }
-  }
-
-  /* ========== Pricing Calculator ========== */
-
-  initPricing() {
-    this.sliders = {
-      cpu: getElement('slider-cpu'),
-      ram: getElement('slider-ram'),
-      storage: getElement('slider-storage')
+  /* ===================== Builder ===================== */
+  initBuilder() {
+    this.inputs = {
+      users: getElement('builder-users'),
+      servers: getElement('builder-servers'),
+      security: getElement('select-security'),
+      support: getElement('select-support'),
+      monitoring: getElement('toggle-monitoring'),
+      compliance: getElement('toggle-compliance')
     };
 
-    this.displays = {
-      cpu: getElement('display-cpu'),
-      ram: getElement('display-ram'),
-      storage: getElement('display-storage'),
-      firewall: getElement('display-firewall'),
-      loadBalancer: getElement('display-loadbalancer'),
-      os: getElement('display-os')
-    };
-
-    this.priceElements = {
-      monthly: getElement('price-monthly'),
-      total: getElement('price-total'),
-      cpu: getElement('price-cpu'),
-      ram: getElement('price-ram'),
-      storage: getElement('price-storage'),
-      firewall: getElement('price-firewall'),
-      loadBalancer: getElement('price-loadbalancer'),
-      os: getElement('price-os')
-    };
-
-    this.toggles = {
-      firewall: getElement('toggle-firewall'),
-      loadBalancer: getElement('toggle-loadbalancer')
-    };
-
-    this.selectOs = getElement('select-os');
-
-    // Add event listeners to sliders
-    if (this.sliders.cpu) {
-      this.sliders.cpu.addEventListener('input', (e) => this.handleSliderChange('cpu', e));
+    if (this.inputs.users) {
+      this.inputs.users.addEventListener('input', (e) => this.updateBuilderState({ users: Number(e.target.value) }));
     }
-    if (this.sliders.ram) {
-      this.sliders.ram.addEventListener('input', (e) => this.handleSliderChange('ram', e));
+    if (this.inputs.servers) {
+      this.inputs.servers.addEventListener('input', (e) => this.updateBuilderState({ servers: Number(e.target.value) }));
     }
-    if (this.sliders.storage) {
-      this.sliders.storage.addEventListener('input', (e) => this.handleSliderChange('storage', e));
+    if (this.inputs.security) {
+      this.inputs.security.addEventListener('change', (e) => this.updateBuilderState({ securityTier: e.target.value }));
+    }
+    if (this.inputs.support) {
+      this.inputs.support.addEventListener('change', (e) => this.updateBuilderState({ supportTier: e.target.value }));
+    }
+    if (this.inputs.monitoring) {
+      this.inputs.monitoring.addEventListener('change', (e) => this.updateBuilderState({ monitoring: e.target.checked }));
+    }
+    if (this.inputs.compliance) {
+      this.inputs.compliance.addEventListener('change', (e) => this.updateBuilderState({ compliance: e.target.checked }));
     }
 
-    // Extras toggles
-    if (this.toggles.firewall) {
-      this.toggles.firewall.addEventListener('change', (e) => {
-        state.vpsConfig.firewall = e.target.checked;
-        this.updatePricing();
-      });
-    }
-
-    if (this.toggles.loadBalancer) {
-      this.toggles.loadBalancer.addEventListener('change', (e) => {
-        state.vpsConfig.loadBalancer = e.target.checked;
-        this.updatePricing();
-      });
-    }
-
-    // OS select
-    if (this.selectOs) {
-      this.selectOs.addEventListener('change', (e) => {
-        state.vpsConfig.os = e.target.value;
-        this.updatePricing();
-      });
-      // set default according to state
-      this.selectOs.value = state.vpsConfig.os;
-    }
-
-    // Billing cycle buttons
-    const billingButtons = getElements('.billing-cycle-btn');
-    billingButtons.forEach(btn => {
-      btn.addEventListener('click', (e) => this.handleBillingCycleChange(e));
-    });
-
-    this.updatePricing();
+    this.updateBuilderUI();
   }
 
-  handleSliderChange(type, event) {
-    const value = parseInt(event.target.value);
-    state.vpsConfig[type] = value;
-
-    // Update display
-    if (this.displays[type]) {
-      this.displays[type].textContent = type === 'cpu' ? value : `${value} GB`;
-    }
-
-    this.updatePricing();
+  updateBuilderState(updates) {
+    updateState('builder', { ...state.builder, ...updates });
+    this.updateBuilderUI();
   }
 
-  handleBillingCycleChange(event) {
-    const button = event.currentTarget;
-    const cycle = button.dataset.cycle;
+  updateBuilderUI() {
+    const estimate = calculateBuilderEstimate();
 
-    state.vpsConfig.billingCycle = cycle;
+    const monthlyEl = getElement('builder-monthly');
+    const annualEl = getElement('builder-annual');
+    const badgeEl = getElement('builder-discount');
+    const usersLabel = getElement('label-users');
+    const serversLabel = getElement('label-servers');
 
-    // Update button states
-    getElements('.billing-cycle-btn').forEach(btn => {
-      removeClass(btn, 'active');
-    });
-    addClass(button, 'active');
+    if (monthlyEl) monthlyEl.textContent = formatPrice(estimate.monthly);
+    if (annualEl) annualEl.textContent = `${formatPrice(estimate.annual)} / yr (incl. ${Math.round(estimate.discount * 100)}% off)`;
+    if (badgeEl) badgeEl.textContent = `Includes ${formatPrice(estimate.addons)} of security & addons`;
 
-    this.updatePricing();
+    if (usersLabel && this.inputs.users) usersLabel.textContent = `${this.inputs.users.value} users`;
+    if (serversLabel && this.inputs.servers) serversLabel.textContent = `${this.inputs.servers.value} servers`;
+
+    const breakdownEl = getElement('builder-breakdown');
+    if (breakdownEl) {
+      breakdownEl.innerHTML = `
+        <div class="flex justify-between"><span>Support base</span><span>${formatPrice(estimate.breakdown.supportBase)}</span></div>
+        <div class="flex justify-between"><span>Per-user coverage</span><span>${formatPrice(estimate.breakdown.perUser)}</span></div>
+        <div class="flex justify-between"><span>Per-server management</span><span>${formatPrice(estimate.breakdown.perServer)}</span></div>
+        <div class="flex justify-between"><span>Security tier</span><span>${formatPrice(estimate.breakdown.security)}</span></div>
+        <div class="flex justify-between"><span>Monitoring</span><span>${formatPrice(estimate.breakdown.monitoring)}</span></div>
+        <div class="flex justify-between"><span>Compliance</span><span>${formatPrice(estimate.breakdown.compliance)}</span></div>
+      `;
+    }
   }
 
-  updatePricing() {
-    const { monthlyPrice, totalPrice, discount, breakdown } = state.calculatePrice();
-
-    if (this.priceElements.monthly) {
-      this.priceElements.monthly.textContent = formatPrice(monthlyPrice);
-    }
-    if (this.priceElements.total) {
-      this.priceElements.total.textContent = formatPrice(totalPrice);
-    }
-
-    // Breakdown
-    if (this.priceElements.cpu) this.priceElements.cpu.textContent = formatPrice(breakdown.cpu);
-    if (this.priceElements.ram) this.priceElements.ram.textContent = formatPrice(breakdown.ram);
-    if (this.priceElements.storage) this.priceElements.storage.textContent = formatPrice(breakdown.storage);
-    if (this.priceElements.firewall) this.priceElements.firewall.textContent = formatPrice(breakdown.firewall);
-    if (this.priceElements.loadBalancer) this.priceElements.loadBalancer.textContent = formatPrice(breakdown.loadBalancer);
-    if (this.priceElements.os) this.priceElements.os.textContent = formatPrice(breakdown.os);
-
-    // Update discount display
-    const discountElement = getElement('discount-amount');
-    if (discountElement && discount > 0) {
-      discountElement.textContent = formatPrice(state.calculatePrice().discountAmount);
-    }
-
-    // Update toggles display text (if present)
-    if (this.toggles.firewall) this.toggles.firewall.checked = state.vpsConfig.firewall;
-    if (this.toggles.loadBalancer) this.toggles.loadBalancer.checked = state.vpsConfig.loadBalancer;
-  }
-
-  /* ========== Animations ========== */
-
-  initAnimations() {
-    this.initScrollAnimations();
-    this.initCounterAnimations();
-  }
-
+  /* ===================== Animations & Events ===================== */
   initScrollAnimations() {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          addClass(entry.target, 'animate-fade-in');
-        }
+        if (entry.isIntersecting) addClass(entry.target, 'animate-fade-in');
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.12 });
 
-    getElements('.animate-on-scroll').forEach(el => {
-      observer.observe(el);
-    });
+    getElements('.animate-on-scroll').forEach(el => observer.observe(el));
   }
-
-  initCounterAnimations() {
-    const counters = getElements('.counter');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const target = entry.target;
-          const finalValue = parseInt(target.dataset.value);
-          this.animateCounter(target, 0, finalValue, 2000);
-          observer.unobserve(target);
-        }
-      });
-    }, { threshold: 0.5 });
-
-    counters.forEach(counter => {
-      observer.observe(counter);
-    });
-  }
-
-  animateCounter(element, start, end, duration) {
-    const startTime = performance.now();
-    const difference = end - start;
-
-    const update = (currentTime) => {
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-
-      // Ease out cubic
-      const easeOut = 1 - Math.pow(1 - progress, 3);
-      const current = Math.round(start + difference * easeOut);
-
-      element.textContent = current.toLocaleString('ar-EG');
-
-      if (progress < 1) {
-        requestAnimationFrame(update);
-      }
-    };
-
-    requestAnimationFrame(update);
-  }
-
-  /* ========== Event Listeners ========== */
 
   initEventListeners() {
     // Smooth scroll buttons
-    const scrollButtons = getElements('[data-scroll]');
-    scrollButtons.forEach(btn => {
+    getElements('[data-scroll]').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         const targetId = btn.dataset.scroll;
@@ -404,63 +255,20 @@ class HomePage {
       });
     });
 
-    // CTA buttons
-    const ctaButtons = getElements('.cta-button');
-    ctaButtons.forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const orderUrl = btn.dataset.orderUrl;
-        const scrollTarget = btn.dataset.scroll;
-
-        if (orderUrl) {
-          const { vpsConfig } = state;
-          const { monthlyPrice, totalPrice, discount } = state.calculatePrice();
-          const url = new URL(orderUrl, window.location.href);
-
-          url.searchParams.set('cpu', vpsConfig.cpu);
-          url.searchParams.set('ram', vpsConfig.ram);
-          url.searchParams.set('storage', vpsConfig.storage);
-          url.searchParams.set('billing', vpsConfig.billingCycle);
-          url.searchParams.set('priceMonthly', Math.round(monthlyPrice));
-          url.searchParams.set('priceTotal', Math.round(totalPrice));
-          url.searchParams.set('discount', Math.round(discount * 100));
-          url.searchParams.set('firewall', vpsConfig.firewall ? '1' : '0');
-          url.searchParams.set('loadBalancer', vpsConfig.loadBalancer ? '1' : '0');
-          url.searchParams.set('os', vpsConfig.os);
-
-          window.location.href = url.toString();
-          return;
-        }
-
-        if (scrollTarget) {
-          smoothScroll(scrollTarget);
-          return;
-        }
-
-        toast.info('شكراً لاهتمامك! جاري تجهيز صفحة الطلب...', 'أمر رائع');
-      });
-    });
-
-    // Contact buttons
-    const whatsappButton = getElement('btn-whatsapp');
-    if (whatsappButton) {
-      whatsappButton.addEventListener('click', () => {
-        const phoneNumber = '201212332993';
-        const message = 'السلام عليكم، عايز استفسر عن خدمة VPS';
-        window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, '_blank');
+    // Secondary CTA with toast
+    const requestBtn = getElement('cta-consult');
+    if (requestBtn) {
+      requestBtn.addEventListener('click', () => {
+        toast.success('Consultation request noted. Our team will reach out shortly.', 'INFRAWISE');
+        smoothScroll('contact');
       });
     }
   }
 
-  /* ========== Cleanup ========== */
-
+  /* ===================== Cleanup ===================== */
   destroy() {
-    if (this.dataInterval) {
-      clearInterval(this.dataInterval);
-    }
-    if (this.attackInterval) {
-      clearInterval(this.attackInterval);
-    }
+    if (this.packetInterval) clearInterval(this.packetInterval);
+    if (this.alertInterval) clearInterval(this.alertInterval);
   }
 }
 

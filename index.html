@@ -1,27 +1,27 @@
 ﻿<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="استضافة VPS سريعة وآمنة في مصر مع خوادم محمية ودعم فني محلي 24/7 وأداء ثابت.">
-  <meta name="keywords" content="VPS مصر, استضافة VPS, استضافة سحابية, حماية DDoS, دعم فني 24/7, خوادم افتراضية, VPS Egypt">
-  <meta name="author" content="VPS Egypt">
-  <meta name="theme-color" content="#1a1a2e">
-  <title>VPS Egypt - استضافة VPS سريعة وآمنة في مصر</title>
+  <meta name="description" content="INFRAWISE delivers managed VPS & dedicated servers, network design, cybersecurity, software development, and full IT outsourcing for enterprises.">
+  <meta name="keywords" content="INFRAWISE, Managed IT Services, VPS Egypt, Network Design, Cybersecurity, Penetration Testing, IT Outsourcing, Observability">
+  <meta name="author" content="INFRAWISE">
+  <meta name="theme-color" content="#0f172a">
+  <title>INFRAWISE | Smart Infrastructure. Secure Future.</title>
 
   <!-- Open Graph -->
-  <meta property="og:title" content="VPS Egypt - استضافة VPS سريعة وآمنة في مصر">
-  <meta property="og:description" content="استضافة VPS سريعة وآمنة في مصر مع حماية DDoS ودعم فني حقيقي 24/7.">
+  <meta property="og:title" content="INFRAWISE | Smart Infrastructure. Secure Future.">
+  <meta property="og:description" content="Full-service IT solutions: infrastructure, security, development, and managed support.">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="ar_EG">
+  <meta property="og:locale" content="en_US">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="VPS Egypt - استضافة VPS سريعة وآمنة في مصر">
-  <meta name="twitter:description" content="استضافة VPS سريعة وآمنة في مصر مع حماية DDoS ودعم فني حقيقي 24/7.">
+  <meta name="twitter:title" content="INFRAWISE | Smart Infrastructure. Secure Future.">
+  <meta name="twitter:description" content="Full-service IT solutions: infrastructure, security, development, and managed support.">
 
   <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ðŸš€</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.8em' font-size='70'>IW</text></svg>'">
 
   <!-- CSS Files -->
   <link rel="stylesheet" href="css/base.css">
@@ -31,817 +31,562 @@
   <link rel="stylesheet" href="css/animations.css">
 
   <style>
-    /* Additional page-specific styles */
-    body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    main {
-      flex: 1;
-    }
-
-    /* Hero background tweaks */
-    .hero-section {
-      background:
-        radial-gradient(80% 80% at 20% 0%, rgba(0, 212, 255, 0.16), transparent 45%),
-        radial-gradient(70% 70% at 80% 0%, rgba(168, 85, 247, 0.14), transparent 50%),
-        linear-gradient(140deg, #111a2f 0%, #0f162b 40%, #0c1426 100%);
-    }
-
-    /* Hero gradient overlay */
-    .hero-gradient {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg,
-        rgba(255, 255, 255, 0.04) 0%,
-        rgba(15, 23, 42, 0.45) 55%,
-        rgba(12, 20, 38, 0.6) 100%);
-      pointer-events: none;
-    }
-
-    /* Scroll indicator */
-    .scroll-indicator {
-      position: absolute;
-      bottom: 2rem;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 1.5rem;
-      height: 2.5rem;
-      border: 2px solid rgba(240, 240, 240, 0.3);
-      border-radius: 9999px;
-      display: flex;
-      justify-content: center;
-      padding-top: 0.5rem;
-    }
-
-    .scroll-indicator::after {
-      content: '';
-      width: 6px;
-      height: 12px;
-      background: rgba(0, 212, 255, 0.6);
-      border-radius: 3px;
-      animation: bounce 1.5s infinite;
-    }
-
-    /* Responsive text sizes */
-    @media (max-width: 768px) {
-      .hero-title {
-        font-size: 2rem;
-      }
-      .hero-subtitle {
-        font-size: 1rem;
-      }
-    }
+    /* Page-specific styling */
+    .nav-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 40; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(56, 189, 248, 0.12); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1rem 0; }
+    .nav-links { display: flex; align-items: center; gap: 1.25rem; font-size: 0.95rem; color: rgba(229, 231, 235, 0.8); }
+    .nav-links a { color: inherit; }
+    .hero { position: relative; overflow: hidden; padding: 9rem 0 6rem; }
+    .hero-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 2.5rem; }
+    @media (min-width: 1024px) { .hero-grid { grid-template-columns: 1.2fr 1fr; align-items: center; } }
+    .pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.85rem; border-radius: 999px; background: rgba(56, 189, 248, 0.1); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; }
+    .stat-card { background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(56, 189, 248, 0.15); border-radius: 1rem; padding: 1.25rem; }
+    .section-heading { max-width: 780px; margin: 0 auto 2.5rem; text-align: center; }
+    .icon-ring { width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(56, 189, 248, 0.05)); border: 1px solid rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+    .services-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 1rem; }
+    @media (min-width: 768px) { .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .chip { padding: 0.3rem 0.7rem; border-radius: 999px; background: rgba(56, 189, 248, 0.12); color: #e5e7eb; border: 1px solid rgba(56, 189, 248, 0.15); font-size: 0.85rem; }
+    .tag { padding: 0.25rem 0.5rem; border-radius: 6px; background: rgba(148, 163, 184, 0.12); color: rgba(229, 231, 235, 0.86); font-size: 0.85rem; }
+    .testimonials { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 1rem; }
+    @media (min-width: 1024px) { .testimonials { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .contact-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 1.25rem; }
+    @media (min-width: 1024px) { .contact-grid { grid-template-columns: 1.2fr 1fr; } }
   </style>
 </head>
 <body>
-  <!-- Main Content -->
-  <main>
-    <!-- Hero Section -->
-    <section class="hero-section py-20 px-4 relative overflow-hidden" style="min-height: 100vh; display: flex; align-items: center; justify-content: center;">
-      <!-- Animated background -->
-      <div class="absolute inset-0 overflow-hidden pointer-events-none">
-        <div class="absolute top-1/4 left-1/4 w-96 h-96 opacity-20 rounded-full blur-3xl" style="background: var(--primary-glow); animation: pulse-glow 3s ease-in-out infinite;"></div>
-        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 opacity-20 rounded-full blur-3xl" style="background: var(--secondary-glow); animation: pulse-glow 3s ease-in-out infinite 1.5s;"></div>
+  <header class="nav-bar">
+    <div class="container nav-inner">
+      <div class="flex items-center gap-3">
+        <div class="icon-ring" style="width:48px;height:48px;">IW</div>
+        <div>
+          <div class="font-bold text-gradient" style="font-size:1.1rem;">INFRAWISE</div>
+          <div style="color:rgba(229,231,235,0.65); font-size:0.85rem;">Enterprise Infrastructure & Security</div>
+        </div>
       </div>
+      <nav class="nav-links hidden md:flex">
+        <a href="#services">Services</a>
+        <a href="#simulator">Ecosystem</a>
+        <a href="#builder">Solutions Builder</a>
+        <a href="#industries">Industries</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button class="btn btn-outline btn-sm" data-scroll="simulator">See How We Secure</button>
+        <button class="btn btn-primary btn-sm" id="cta-consult">Request Consultation</button>
+      </div>
+    </div>
+  </header>
 
-      <!-- Gradient overlay -->
-      <div class="hero-gradient"></div>
-
-      <div class="container relative z-10">
-        <div class="text-center max-w-4xl mx-auto mb-16">
-          <!-- Badge -->
-          <div class="glass inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8 animate-fade-in">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="color: var(--primary);">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-            </svg>
-            <span class="text-sm font-medium" style="color: var(--primary);">مركز بيانات محلي · خوادم VPS سريعة ومحميّة</span>
+  <main class="page-wrapper">
+    <section class="hero container px-4">
+      <div class="hero-grid">
+        <div>
+          <div class="pill mb-4">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M12 20v-6m0 0l4 4m-4-4l-4 4M4 14v-4a8 8 0 0 1 16 0v4"></path></svg>
+            Full-service IT partner for ambitious teams
           </div>
-
-          <!-- Main headline -->
-          <h1 class="hero-title text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
-            <span class="text-gradient">استضافة VPS سريعة وآمنة في مصر</span>
-            <br>
-          </h1>
-
-          <!-- Subheadline -->
-          <p class="hero-subtitle text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed" style="color: rgba(240, 240, 240, 0.7);">
-            حصل على سيرفر قوي وآمن مع دعم فني مصري 24/7. أسعار منافسة بالجنيه المصري، خيارات مرنة، وضمان 99.9% وقت تشغيل.
+          <h1 class="hero-title text-gradient">Smart Infrastructure. Secure Future.</h1>
+          <p class="hero-subtitle text-lg md:text-xl" style="color: rgba(229,231,235,0.8);">
+            INFRAWISE designs, builds, and runs secure IT foundations for startups, SMBs, enterprises, factories, and corporate offices. From managed VPS and network design to cybersecurity, clean-code software delivery, and 24/7 IT operations.
           </p>
-
-          <!-- CTA Buttons -->
-          <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-            <button class="btn btn-lg btn-primary cta-button" data-scroll="pricing">
-              اختر خطتك الآن
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </button>
-            <button class="btn btn-lg btn-outline" data-scroll="simulator">
-              جرّب المحاكي التفاعلي
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-              </svg>
-            </button>
+          <div class="flex flex-col sm:flex-row gap-3 mt-6">
+            <button class="btn btn-primary btn-lg cta-button" data-scroll="contact">Request Consultation</button>
+            <button class="btn btn-outline btn-lg cta-button" data-scroll="services">Explore Services</button>
           </div>
-
-          <!-- Trust badges -->
-          <div class="flex flex-wrap justify-center gap-6 text-sm" style="color: rgba(240, 240, 240, 0.6);">
-            <div class="flex items-center gap-2">
-              <div style="width: 8px; height: 8px; border-radius: 50%; background: var(--neon-green);"></div>
-              <span>99.9% وقت تشغيل ثابت</span>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-8">
+            <div class="stat-card">
+              <div class="text-sm" style="color:rgba(229,231,235,0.65);">SLA-backed uptime</div>
+              <div class="text-2xl font-bold text-gradient">99.9%</div>
             </div>
-            <div class="flex items-center gap-2">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="color: var(--primary);">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              </svg>
-              <span>حماية DDoS مفعّلة</span>
+            <div class="stat-card">
+              <div class="text-sm" style="color:rgba(229,231,235,0.65);">Incidents resolved</div>
+              <div class="text-2xl font-bold">6K+</div>
             </div>
-            <div class="flex items-center gap-2">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="color: var(--secondary);">
-                <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
-                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
-              </svg>
-              <span>دعم فني مباشر 24/7</span>
+            <div class="stat-card">
+              <div class="text-sm" style="color:rgba(229,231,235,0.65);">Industries served</div>
+              <div class="text-2xl font-bold">12+</div>
+            </div>
+            <div class="stat-card">
+              <div class="text-sm" style="color:rgba(229,231,235,0.65);">Support</div>
+              <div class="text-2xl font-bold">24/7</div>
             </div>
           </div>
         </div>
+        <div class="glass-subtle rounded-2xl p-6 border animate-fade-in" style="border-color:rgba(56,189,248,0.2); box-shadow:0 30px 90px rgba(0,0,0,0.35);">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <div class="text-sm" style="color:rgba(229,231,235,0.7);">Secure by design</div>
+              <h3 class="text-xl font-bold text-gradient">Unified IT Control</h3>
+            </div>
+            <span class="chip">ISO-aware</span>
+          </div>
+          <div class="space-y-3">
+            <div class="flex items-start gap-3">
+              <div class="icon-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+              <div>
+                <div class="font-semibold">Security & SOC</div>
+                <p>Zero-trust firewalls, IDS/IPS, SIEM integrations, and incident runbooks.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="icon-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><polyline points="4 14 10 10 14 13 20 7"></polyline><polyline points="4 7 4 17 20 17"></polyline></svg></div>
+              <div>
+                <div class="font-semibold">Observability</div>
+                <p>Full-stack monitoring, uptime SLOs, compliance dashboards, and RCA reports.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="icon-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="3" y="3" width="18" height="14" rx="2"></rect><path d="M7 21h10"></path><path d="M9 17l-1 4"></path><path d="M15 17l1 4"></path></svg></div>
+              <div>
+                <div class="font-semibold">Engineering Delivery</div>
+                <p>Clean-code software teams, VS Code toolchains, CI/CD, and secure deployments.</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6 flex items-center gap-3 text-sm" style="color:rgba(229,231,235,0.75);">
+            <span class="tag">Managed VPS</span>
+            <span class="tag">Network Design</span>
+            <span class="tag">Pen Testing</span>
+          </div>
+        </div>
       </div>
-
-      <!-- Scroll indicator -->
-      <div class="scroll-indicator animate-bounce"></div>
     </section>
-
-    <!-- Simulator Section -->
     <section id="simulator" class="py-20 px-4">
       <div class="container">
-        <div class="text-center mb-12">
-          <h2 class="text-3xl md:text-5xl font-bold mb-4">
-            <span class="text-gradient">محاكي الشبكة يوضح طبقات الحماية والأداء لخادمك</span>
-          </h2>
-          <p class="text-lg max-w-2xl mx-auto" style="color: rgba(240, 240, 240, 0.7);">
-            راقب انتقال البيانات، حماية الجدار الناري، وتوزيع الحمل لتتأكد أن منصاتك تعمل بثبات تحت الضغط.
-          </p>
-        </div>
-
-        <!-- Simulator Container -->
-        <div id="simulator-container" class="simulator-container">
-          <!-- Grid background -->
-          <div class="simulator-grid"></div>
-
-          <!-- Background glow -->
-          <div class="simulator-glow">
-            <div class="simulator-glow-1"></div>
-            <div class="simulator-glow-2"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+          <div>
+            <div class="section-heading text-left" style="text-align:left; margin:0 0 2rem 0;">
+              <h2 class="text-3xl md:text-4xl font-bold mb-3 text-gradient">IT Ecosystem Simulator</h2>
+              <p class="text-lg" style="color:rgba(229,231,235,0.8);">
+                Visualize how INFRAWISE designs resilient, secure environments. Follow the journey from users through the network, firewall, servers, applications, observability, and SOC alerts.
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="glass-subtle rounded-xl p-4 border" style="border-color:rgba(56,189,248,0.18);">
+                <div class="text-sm" style="color:rgba(229,231,235,0.65);">Realtime signals</div>
+                <div class="text-2xl font-bold text-gradient">Telemetry</div>
+              </div>
+              <div class="glass-subtle rounded-xl p-4 border" style="border-color:rgba(56,189,248,0.18);">
+                <div class="text-sm" style="color:rgba(229,231,235,0.65);">Security posture</div>
+                <div class="text-2xl font-bold">Zero-Trust</div>
+              </div>
+            </div>
+            <div class="alert-feed" id="alert-feed"></div>
           </div>
 
-          <!-- Connection lines SVG -->
-          <svg class="simulator-connections">
-            <!-- User to Internet -->
-            <line x1="15%" y1="50%" x2="30%" y2="50%" stroke="var(--primary)" stroke-width="2" opacity="0.3" />
-            <!-- Internet to Firewall -->
-            <line x1="35%" y1="50%" x2="50%" y2="35%" stroke="var(--primary)" stroke-width="2" opacity="0.3" />
-            <!-- Internet to Load Balancer -->
-            <line x1="35%" y1="50%" x2="50%" y2="50%" stroke="var(--primary)" stroke-width="2" opacity="0.3" />
-            <!-- Load Balancer to Server -->
-            <line x1="55%" y1="50%" x2="70%" y2="50%" stroke="var(--primary)" stroke-width="2" opacity="0.3" />
-            <!-- Server to Database -->
-            <line x1="75%" y1="50%" x2="90%" y2="50%" stroke="var(--secondary)" stroke-width="2" opacity="0.3" />
-            <!-- Firewall to Load Balancer -->
-            <line x1="50%" y1="40%" x2="50%" y2="45%" stroke="var(--secondary)" stroke-width="2" opacity="0.3" />
-          </svg>
-
-          <!-- Network components -->
-          <div class="simulator-components">
-            <!-- User -->
-            <div class="simulator-node" data-node-id="user" style="left: 10%; top: 50%;">
-              <div class="simulator-node-circle">
-                <svg class="simulator-node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="32" height="32">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="12" cy="7" r="4"></circle>
-                </svg>
-              </div>
-              <div class="simulator-status active"></div>
-              <div class="simulator-node-glow"></div>
-              <div class="simulator-label">المستخدم</div>
+          <div class="simulator-container" id="simulator-container">
+            <div class="simulator-grid"></div>
+            <div class="simulator-glow">
+              <div class="simulator-glow-1"></div>
+              <div class="simulator-glow-2"></div>
             </div>
-
-            <!-- Internet -->
-            <div class="simulator-node" data-node-id="internet" style="left: 30%; top: 50%;">
-              <div class="simulator-node-circle">
-                <svg class="simulator-node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="32" height="32">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <line x1="2" y1="12" x2="22" y2="12"></line>
-                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                </svg>
+            <svg class="simulator-connections">
+              <line x1="12%" y1="60%" x2="28%" y2="50%" stroke="rgba(56,189,248,0.3)" stroke-width="2"/>
+              <line x1="28%" y1="50%" x2="42%" y2="40%" stroke="rgba(56,189,248,0.3)" stroke-width="2"/>
+              <line x1="42%" y1="40%" x2="58%" y2="50%" stroke="rgba(56,189,248,0.3)" stroke-width="2"/>
+              <line x1="58%" y1="50%" x2="72%" y2="40%" stroke="rgba(56,189,248,0.3)" stroke-width="2"/>
+              <line x1="58%" y1="50%" x2="72%" y2="68%" stroke="rgba(56,189,248,0.3)" stroke-width="2"/>
+              <line x1="72%" y1="68%" x2="86%" y2="52%" stroke="rgba(239,68,68,0.35)" stroke-width="2"/>
+              <line x1="72%" y1="40%" x2="86%" y2="52%" stroke="rgba(56,189,248,0.3)" stroke-width="2"/>
+            </svg>
+            <div class="simulator-components">
+              <div class="simulator-node" data-node-id="user" style="left: 12%; top: 60%;">
+                <div class="simulator-node-circle">
+                  <svg class="simulator-node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </div>
+                <div class="simulator-status active"></div>
+                <div class="simulator-node-glow"></div>
+                <div class="simulator-label">Users</div>
               </div>
-              <div class="simulator-status active"></div>
-              <div class="simulator-node-glow"></div>
-              <div class="simulator-label">الإنترنت</div>
-            </div>
-
-            <!-- Firewall -->
-            <div class="simulator-node" data-node-id="firewall" style="left: 50%; top: 30%;">
-              <div class="simulator-node-circle">
-                <svg class="simulator-node-icon simulator-node-icon-firewall" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="32" height="32">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                </svg>
+              <div class="simulator-node" data-node-id="network" style="left: 28%; top: 50%;">
+                <div class="simulator-node-circle">
+                  <svg class="simulator-node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"></path></svg>
+                </div>
+                <div class="simulator-status active"></div>
+                <div class="simulator-node-glow"></div>
+                <div class="simulator-label">Network</div>
               </div>
-              <div class="simulator-status active"></div>
-              <div class="simulator-node-glow"></div>
-              <div class="simulator-label">جدار الحماية</div>
-            </div>
-
-            <!-- Load Balancer -->
-            <div class="simulator-node" data-node-id="loadbalancer" style="left: 50%; top: 50%;">
-              <div class="simulator-node-circle">
-                <svg class="simulator-node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="32" height="32">
-                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-                </svg>
+              <div class="simulator-node" data-node-id="firewall" style="left: 42%; top: 40%;">
+                <div class="simulator-node-circle">
+                  <svg class="simulator-node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </div>
+                <div class="simulator-status active"></div>
+                <div class="simulator-node-glow"></div>
+                <div class="simulator-label">Firewall</div>
               </div>
-              <div class="simulator-status active"></div>
-              <div class="simulator-node-glow"></div>
-              <div class="simulator-label">موازن الأحمال</div>
-            </div>
-
-            <!-- Server -->
-            <div class="simulator-node" data-node-id="server" style="left: 70%; top: 50%;">
-              <div class="simulator-node-circle">
-                <svg class="simulator-node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="32" height="32">
-                  <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
-                  <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
-                  <line x1="6" y1="6" x2="6.01" y2="6"></line>
-                  <line x1="6" y1="18" x2="6.01" y2="18"></line>
-                </svg>
+              <div class="simulator-node" data-node-id="server" style="left: 58%; top: 50%;">
+                <div class="simulator-node-circle">
+                  <svg class="simulator-node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect></svg>
+                </div>
+                <div class="simulator-status active"></div>
+                <div class="simulator-node-glow"></div>
+                <div class="simulator-label">Servers</div>
               </div>
-              <div class="simulator-status active"></div>
-              <div class="simulator-node-glow"></div>
-              <div class="simulator-label">خادم VPS</div>
-            </div>
-
-            <!-- Database -->
-            <div class="simulator-node" data-node-id="database" style="left: 90%; top: 50%;">
-              <div class="simulator-node-circle">
-                <svg class="simulator-node-icon simulator-node-icon-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="32" height="32">
-                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
-                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
-                </svg>
+              <div class="simulator-node" data-node-id="application" style="left: 72%; top: 40%;">
+                <div class="simulator-node-circle">
+                  <svg class="simulator-node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><rect x="3" y="3" width="18" height="14" rx="2"></rect><path d="M7 21h10"></path><path d="M9 17l-1 4"></path><path d="M15 17l1 4"></path></svg>
+                </div>
+                <div class="simulator-status active"></div>
+                <div class="simulator-node-glow"></div>
+                <div class="simulator-label">Applications</div>
               </div>
-              <div class="simulator-status active"></div>
-              <div class="simulator-node-glow"></div>
-              <div class="simulator-label">قاعدة البيانات</div>
-            </div>
-          </div>
-
-          <!-- Tooltip -->
-          <div id="simulator-tooltip" class="simulator-tooltip">
-            <div class="simulator-tooltip-content">
-              <div class="simulator-tooltip-icon"></div>
-              <div>
-                <div class="simulator-tooltip-title"></div>
-                <div class="simulator-tooltip-text"></div>
+              <div class="simulator-node" data-node-id="monitoring" style="left: 72%; top: 68%;">
+                <div class="simulator-node-circle">
+                  <svg class="simulator-node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><polyline points="4 14 10 10 14 13 20 7"></polyline><polyline points="4 7 4 17 20 17"></polyline></svg>
+                </div>
+                <div class="simulator-status active"></div>
+                <div class="simulator-node-glow"></div>
+                <div class="simulator-label">Monitoring</div>
+              </div>
+              <div class="simulator-node" data-node-id="security" style="left: 86%; top: 52%;">
+                <div class="simulator-node-circle">
+                  <svg class="simulator-node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>
+                </div>
+                <div class="simulator-status active"></div>
+                <div class="simulator-node-glow"></div>
+                <div class="simulator-label">Security Alerts</div>
               </div>
             </div>
-          </div>
 
-          <!-- Legend -->
-          <div class="simulator-legend glass-subtle">
-            <div class="simulator-legend-item">
-              <div class="simulator-legend-dot normal"></div>
-              <span>بيانات عادية</span>
+            <div id="simulator-tooltip" class="simulator-tooltip">
+              <div class="simulator-tooltip-content">
+                <div class="simulator-tooltip-icon"></div>
+                <div>
+                  <div class="simulator-tooltip-title"></div>
+                  <div class="simulator-tooltip-text"></div>
+                </div>
+              </div>
             </div>
-            <div class="simulator-legend-item">
-              <div class="simulator-legend-dot attack"></div>
-              <span>هجمات محظورة</span>
-            </div>
-            <div class="simulator-legend-item">
-              <div class="simulator-legend-dot active"></div>
-              <span>نشط</span>
-            </div>
-          </div>
 
-          <!-- Status indicator -->
-          <div class="simulator-status-indicator glass-subtle">
-            <div class="simulator-status-dot"></div>
-            <span>محاكاة مباشرة</span>
+            <div class="simulator-legend glass-subtle">
+              <div class="simulator-legend-item"><div class="simulator-legend-dot normal"></div><span>Data flow</span></div>
+              <div class="simulator-legend-item"><div class="simulator-legend-dot attack"></div><span>Alerts</span></div>
+              <div class="simulator-legend-item"><div class="simulator-legend-dot active"></div><span>Healthy</span></div>
+            </div>
+            <div class="simulator-status-indicator glass-subtle">
+              <div class="simulator-status-dot"></div>
+              <span>Live topology</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- Pricing Section -->
-    <section id="pricing" class="py-20 px-4">
+    <section id="services" class="py-20 px-4" style="background: linear-gradient(to bottom, rgba(15,23,42,0.8), rgba(17,24,39,0.9));">
       <div class="container">
-        <div class="text-center mb-16">
-          <h2 class="text-3xl md:text-5xl font-bold mb-4">
-            <span class="text-gradient">كوّن سيرفرك وشاهد التأمين والأداء لحظيًا</span>
-          </h2>
-          <p class="text-lg mb-8 max-w-2xl mx-auto" style="color: rgba(240, 240, 240, 0.7);">
-            اضبط موارد السيرفر (CPU / RAM / NVMe) واختر مدة الفوترة وشاهد السعر الشهري والكلّي يتحدثان فورًا قبل إرسال الطلب.
-          </p>
-          </p>
+        <div class="section-heading">
+          <h2 class="text-3xl md:text-4xl font-bold mb-3">Services built for resilient enterprises</h2>
+          <p class="text-lg">From infrastructure to secure software delivery, INFRAWISE covers the full stack with one accountable team.</p>
         </div>
-
+        <div class="services-grid">
+          <div class="card animate-on-scroll">
+            <div class="icon-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect></svg></div>
+            <h3 class="text-lg font-bold mb-2">Managed VPS & Dedicated</h3>
+            <p>Provisioning, hardening, patching, backup, and SLO-based support with DR options.</p>
+          </div>
+          <div class="card animate-on-scroll" style="animation-delay:80ms;">
+            <div class="icon-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"></path></svg></div>
+            <h3 class="text-lg font-bold mb-2">Network Design & SD-WAN</h3>
+            <p>Campus, branch, and DC networks with QoS, redundancy, micro-segmentation, and VPN.</p>
+          </div>
+          <div class="card animate-on-scroll" style="animation-delay:120ms;">
+            <div class="icon-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+            <h3 class="text-lg font-bold mb-2">Cybersecurity & Pen Testing</h3>
+            <p>Offensive testing, hardening, SIEM/SOAR, MFA/IdP, and zero-trust policy design.</p>
+          </div>
+          <div class="card animate-on-scroll" style="animation-delay:160ms;">
+            <div class="icon-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="3" y="3" width="18" height="14" rx="2"></rect><path d="M7 21h10"></path></svg></div>
+            <h3 class="text-lg font-bold mb-2">Custom Software Delivery</h3>
+            <p>Full-stack builds in VS Code, API-first, secure SDLC, CI/CD, IaC, and cloud-native apps.</p>
+          </div>
+          <div class="card animate-on-scroll" style="animation-delay:200ms;">
+            <div class="icon-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M4 4h16v16H4z"></path><path d="M9 4v16"></path><path d="M4 9h16"></path></svg></div>
+            <h3 class="text-lg font-bold mb-2">Managed IT & Outsourcing</h3>
+            <p>Onsite and remote teams, ITIL-aligned support, procurement, and lifecycle management.</p>
+          </div>
+          <div class="card animate-on-scroll" style="animation-delay:240ms;">
+            <div class="icon-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M3 5h12"></path><path d="M9 3v2"></path><path d="M9 12v9"></path><path d="M3 9l6 3 6-3"></path><path d="M3 19h12"></path><path d="M16 13a4 4 0 1 0 5 5"></path></svg></div>
+            <h3 class="text-lg font-bold mb-2">IT Asset & Ticketing Systems</h3>
+            <p>Asset inventory, lifecycle tracking, and company-tailored ticketing workflows.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="builder" class="py-20 px-4">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="text-3xl md:text-4xl font-bold mb-3">Build your IT solution</h2>
+          <p class="text-lg">Estimate a managed infrastructure, security, and support plan tuned to your team size and stack.</p>
+        </div>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
-          <!-- Configuration Panel -->
           <div class="card">
             <div class="card-header">
               <h3 class="card-title flex items-center gap-2">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" style="color: var(--primary);">
-                  <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
-                  <rect x="9" y="9" width="6" height="6"></rect>
-                  <line x1="9" y1="1" x2="9" y2="4"></line>
-                  <line x1="15" y1="1" x2="15" y2="4"></line>
-                  <line x1="9" y1="20" x2="9" y2="23"></line>
-                  <line x1="15" y1="20" x2="15" y2="23"></line>
-                  <line x1="20" y1="9" x2="23" y2="9"></line>
-                  <line x1="20" y1="14" x2="23" y2="14"></line>
-                  <line x1="1" y1="9" x2="4" y2="9"></line>
-                  <line x1="1" y1="14" x2="4" y2="14"></line>
-                </svg>
-                تكوين السيرفر
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect></svg>
+                Configuration
               </h3>
-              <p class="card-description">عدل الموارد حسب احتياجاتك</p>
+              <p class="card-description">Adjust the levers to reflect your environment.</p>
             </div>
-
-            <div class="card-content space-y-8">
-              <!-- CPU Slider -->
+            <div class="card-content space-y-7">
               <div>
-                <div class="flex items-center justify-between mb-4">
-                  <label class="flex items-center gap-2 text-sm font-medium">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="color: var(--primary);">
-                      <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
-                      <rect x="9" y="9" width="6" height="6"></rect>
-                    </svg>
-                    المعالج (vCPU)
-                  </label>
-                  <span class="text-2xl font-bold" id="display-cpu" style="color: var(--primary);">2</span>
+                <div class="flex items-center justify-between mb-2">
+                  <label class="text-sm font-medium">Users & endpoints</label>
+                  <span id="label-users" class="font-semibold">50 users</span>
                 </div>
-                <input type="range" id="slider-cpu" class="slider" min="1" max="16" step="1" value="2">
-                <div class="flex justify-between text-xs mt-2" style="color: rgba(240, 240, 240, 0.5);">
-                  <span>1 vCPU</span>
-                  <span>16 vCPU</span>
+                <input type="range" id="builder-users" class="slider" min="10" max="500" step="10" value="50">
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label class="text-sm font-medium">Servers / workloads</label>
+                  <span id="label-servers" class="font-semibold">6 servers</span>
+                </div>
+                <input type="range" id="builder-servers" class="slider" min="1" max="40" step="1" value="6">
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label class="text-sm font-medium mb-2 block">Support tier</label>
+                  <select id="select-support" class="input">
+                    <option value="essential">Essential (SLA business hours)</option>
+                    <option value="pro" selected>Pro (24/7 + incident response)</option>
+                    <option value="enterprise">Enterprise (dedicated lead)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-sm font-medium mb-2 block">Security tier</label>
+                  <select id="select-security" class="input">
+                    <option value="standard">Standard (hardening + MFA)</option>
+                    <option value="premium" selected>Premium (SOC + SIEM)</option>
+                    <option value="advanced">Advanced (SOAR + red team)</option>
+                  </select>
                 </div>
               </div>
-
-              <!-- RAM Slider -->
-              <div>
-                <div class="flex items-center justify-between mb-4">
-                  <label class="flex items-center gap-2 text-sm font-medium">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="color: var(--secondary);">
-                      <path d="M2 12h20"></path>
-                      <path d="M2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6"></path>
-                      <path d="M12 2v20"></path>
-                    </svg>
-                    الذاكرة (RAM)
-                  </label>
-                  <span class="text-2xl font-bold" id="display-ram" style="color: var(--secondary);">4 GB</span>
-                </div>
-                <input type="range" id="slider-ram" class="slider" min="1" max="64" step="1" value="4">
-                <div class="flex justify-between text-xs mt-2" style="color: rgba(240, 240, 240, 0.5);">
-                  <span>1 GB</span>
-                  <span>64 GB</span>
-                </div>
-              </div>
-
-              <!-- Storage Slider -->
-              <div>
-                <div class="flex items-center justify-between mb-4">
-                  <label class="flex items-center gap-2 text-sm font-medium">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="color: var(--primary);">
-                      <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
-                      <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
-                      <line x1="6" y1="6" x2="6.01" y2="6"></line>
-                      <line x1="6" y1="18" x2="6.01" y2="18"></line>
-                    </svg>
-                    التخزين (SSD NVMe)
-                  </label>
-                  <span class="text-2xl font-bold" id="display-storage" style="color: var(--primary);">50 GB</span>
-                </div>
-                <input type="range" id="slider-storage" class="slider" min="20" max="500" step="10" value="50">
-                <div class="flex justify-between text-xs mt-2" style="color: rgba(240, 240, 240, 0.5);">
-                  <span>20 GB</span>
-                  <span>500 GB</span>
-                </div>
-              </div>
-
-              <!-- Billing Cycle -->
-              <div>
-                <label class="text-sm font-medium mb-4 block">فترة الفوترة</label>
-                <div class="grid grid-cols-4 gap-2">
-                  <button class="billing-cycle-btn btn btn-outline active" data-cycle="1">شهري</button>
-                  <button class="billing-cycle-btn btn btn-outline" data-cycle="12">12 شهر</button>
-                  <button class="billing-cycle-btn btn btn-outline" data-cycle="24">24 شهر</button>
-                  <button class="billing-cycle-btn btn btn-outline" data-cycle="36">36 شهر</button>
-                </div>
-              </div>
-
-              <!-- Extras -->
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="glass-subtle rounded-xl p-4 border" style="border-color: var(--glass-border);">
-                  <div class="flex items-center justify-between mb-2">
-                    <div>
-                      <div class="font-semibold">طبقة حماية Firewall</div>
-                      <div class="text-xs" style="color: rgba(240, 240, 240, 0.6);">حظر الهجمات وحماية المنافذ الحرجة</div>
-                    </div>
-                    <label class="switch">
-                      <input type="checkbox" id="toggle-firewall" checked>
-                      <span class="slider-switch"></span>
-                    </label>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="glass-subtle rounded-xl p-4 border flex items-center justify-between" style="border-color:rgba(56,189,248,0.16);">
+                  <div>
+                    <div class="font-semibold">Observability</div>
+                    <div class="text-sm" style="color:rgba(229,231,235,0.7);">APM, logs, uptime SLOs</div>
                   </div>
-                  <div class="text-xs" style="color: rgba(240, 240, 240, 0.6);">+ 300 ج.م / شهر</div>
+                  <label class="switch">
+                    <input type="checkbox" id="toggle-monitoring" checked>
+                    <span class="slider-switch"></span>
+                  </label>
                 </div>
-
-                <div class="glass-subtle rounded-xl p-4 border" style="border-color: var(--glass-border);">
-                  <div class="flex items-center justify-between mb-2">
-                    <div>
-                      <div class="font-semibold">موازن الأحمال (Load Balancer)</div>
-                      <div class="text-xs" style="color: rgba(240, 240, 240, 0.6);">توزيع الحمل لضمان استقرار الخدمة</div>
-                    </div>
-                    <label class="switch">
-                      <input type="checkbox" id="toggle-loadbalancer">
-                      <span class="slider-switch"></span>
-                    </label>
+                <div class="glass-subtle rounded-xl p-4 border flex items-center justify-between" style="border-color:rgba(56,189,248,0.16);">
+                  <div>
+                    <div class="font-semibold">Compliance</div>
+                    <div class="text-sm" style="color:rgba(229,231,235,0.7);">Policies, audit trails</div>
                   </div>
-                  <div class="text-xs" style="color: rgba(240, 240, 240, 0.6);">+ 400 ج.م / شهر</div>
+                  <label class="switch">
+                    <input type="checkbox" id="toggle-compliance" checked>
+                    <span class="slider-switch"></span>
+                  </label>
                 </div>
-              </div>
-
-              <!-- OS Selection -->
-              <div>
-                <label class="text-sm font-medium mb-2 block">نظام التشغيل</label>
-                <select id="select-os" class="input">
-                  <option value="linux-ubuntu">Ubuntu 22.04 LTS (Linux) — مجاناً</option>
-                  <option value="linux-debian">Debian 12 (Linux) — مجاناً</option>
-                  <option value="windows-2019">Windows Server 2019 — +350 ج.م / شهر</option>
-                  <option value="windows-2022">Windows Server 2022 — +400 ج.م / شهر</option>
-                </select>
               </div>
             </div>
           </div>
 
-          <!-- Pricing Card -->
           <div class="card neon-cyan-glow">
             <div class="card-header">
-              <h3 class="card-title">ملخص السعر</h3>
-              <p class="card-description">كل الأسعار بالجنيه المصري (EGP)</p>
+              <h3 class="card-title">Estimate</h3>
+              <p class="card-description">Monthly managed service estimate (EGP)</p>
             </div>
-
-            <div class="card-content space-y-6">
-              <!-- Price Breakdown -->
-              <div class="space-y-3">
-                <div class="flex justify-between items-center py-2" style="border-bottom: 1px solid var(--border);">
-                  <span style="color: rgba(240, 240, 240, 0.7);">المعالج</span>
-                  <span class="font-medium" id="price-cpu">300 ج.م</span>
-                </div>
-                <div class="flex justify-between items-center py-2" style="border-bottom: 1px solid var(--border);">
-                  <span style="color: rgba(240, 240, 240, 0.7);">الذاكرة</span>
-                  <span class="font-medium" id="price-ram">400 ج.م</span>
-                </div>
-                <div class="flex justify-between items-center py-2" style="border-bottom: 1px solid var(--border);">
-                  <span style="color: rgba(240, 240, 240, 0.7);">التخزين</span>
-                  <span class="font-medium" id="price-storage">500 ج.م</span>
-                </div>
-                <div class="flex justify-between items-center py-2" style="border-bottom: 1px solid var(--border);">
-                  <span style="color: rgba(240, 240, 240, 0.7);">Firewall</span>
-                  <span class="font-medium" id="price-firewall">0 ج.م</span>
-                </div>
-                <div class="flex justify-between items-center py-2" style="border-bottom: 1px solid var(--border);">
-                  <span style="color: rgba(240, 240, 240, 0.7);">Load Balancer</span>
-                  <span class="font-medium" id="price-loadbalancer">0 ج.م</span>
-                </div>
-                <div class="flex justify-between items-center py-2" style="border-bottom: 1px solid var(--border);">
-                  <span style="color: rgba(240, 240, 240, 0.7);">رخصة نظام التشغيل</span>
-                  <span class="font-medium" id="price-os">0 ج.م</span>
-                </div>
+            <div class="card-content space-y-5">
+              <div class="text-center">
+                <div class="text-sm" style="color:rgba(229,231,235,0.7);">Monthly</div>
+                <div class="text-4xl font-bold text-gradient" id="builder-monthly">EGP 0</div>
+                <div class="text-sm mt-2" id="builder-annual" style="color:rgba(229,231,235,0.7);"></div>
+                <div class="badge mt-3" id="builder-discount">Includes security & addons</div>
               </div>
-
-              <!-- Total Price -->
-              <div style="padding-top: 1rem; border-top: 2px solid rgba(0, 212, 255, 0.3);">
-                <div class="text-center">
-                  <div class="text-sm mb-2" style="color: rgba(240, 240, 240, 0.7);">
-                    السعر الكلي
-                  </div>
-                  <div class="text-5xl font-bold text-gradient mb-2" id="price-total">
-                    1,200 ج.م
-                  </div>
-                  <div class="text-sm" style="color: rgba(240, 240, 240, 0.7);">
-                    = <span id="price-monthly">1,200</span> ج.م / شهر
-                  </div>
-                </div>
-              </div>
-
-              <!-- Features included -->
-              <div class="space-y-2" style="padding-top: 1rem;">
-                <div class="flex items-center gap-2 text-sm" style="color: rgba(240, 240, 240, 0.7);">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="color: var(--neon-green);">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                  <span>إدارة سيرفر كاملة بدون تكلفة إضافية</span>
-                </div>
-                <div class="flex items-center gap-2 text-sm" style="color: rgba(240, 240, 240, 0.7);">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="color: var(--neon-green);">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                  <span>دعم فني مصري 24/7</span>
-                </div>
-                <div class="flex items-center gap-2 text-sm" style="color: rgba(240, 240, 240, 0.7);">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="color: var(--neon-green);">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                  <span>حماية DDoS مدمجة</span>
-                </div>
-                <div class="flex items-center gap-2 text-sm" style="color: rgba(240, 240, 240, 0.7);">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="color: var(--neon-green);">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-              <span>نسخ احتياطي يومي تلقائي</span>
-            </div>
-          </div>
-
-          <!-- CTA Button -->
-          <button class="btn btn-lg btn-primary cta-button w-full" data-order-url="order.html">
-            اطلب السيرفر الآن
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-              </button>
+              <div class="separator"></div>
+              <div class="space-y-2 text-sm" id="builder-breakdown"></div>
+              <button class="btn btn-primary w-full mt-2 cta-button" data-scroll="contact">Get a tailored proposal</button>
             </div>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- Features Section -->
-    <section class="py-20 px-4" style="background: linear-gradient(to bottom, var(--background), rgba(22, 33, 62, 0.3), var(--background));">
+    <section id="industries" class="py-20 px-4" style="background: linear-gradient(to bottom, rgba(15,23,42,0.85), rgba(11,18,32,0.9));">
       <div class="container">
-        <div class="text-center mb-16">
-          <h2 class="text-3xl md:text-5xl font-bold mb-4">
-            <span class="text-gradient">ليه تختارنا؟</span>
-          </h2>
-          <p class="text-lg max-w-2xl mx-auto" style="color: rgba(240, 240, 240, 0.7);">
-            بنقدملك كل اللي تحتاجه لنجاح مشروعك - سرعة، أمان، دعم، وأسعار منافسة بالجنيه المصري
-          </p>
+        <div class="section-heading">
+          <h2 class="text-3xl md:text-4xl font-bold mb-3">Industries we serve</h2>
+          <p class="text-lg">Tailored reference architectures and compliance playbooks for every vertical.</p>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <!-- Feature Cards -->
-          <div class="card animate-on-scroll">
-            <div class="icon-box icon-box-primary">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28">
-                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
-                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
-                <line x1="6" y1="6" x2="6.01" y2="6"></line>
-                <line x1="6" y1="18" x2="6.01" y2="18"></line>
-              </svg>
-            </div>
-            <h3 class="text-lg font-bold mb-3">سيرفرات مُدارة بالكامل</h3>
-            <p class="text-sm" style="color: rgba(240, 240, 240, 0.7);">
-              إحنا نهتم بكل تفاصيل إدارة السيرفر - التحديثات، الأمان، النسخ الاحتياطي، والمراقبة.
-            </p>
-          </div>
-
-          <div class="card animate-on-scroll" style="animation-delay: 100ms;">
-            <div class="icon-box icon-box-secondary">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28">
-                <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
-                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
-              </svg>
-            </div>
-            <h3 class="text-lg font-bold mb-3">دعم فني مصري 24/7</h3>
-            <p class="text-sm" style="color: rgba(240, 240, 240, 0.7);">
-              فريق دعم متخصص جاهز لمساعدتك في أي وقت. تكلم مع مهندسين مصريين.
-            </p>
-          </div>
-
-          <div class="card animate-on-scroll" style="animation-delay: 200ms;">
-            <div class="icon-box icon-box-primary">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28">
-                <line x1="12" y1="1" x2="12" y2="23"></line>
-                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-              </svg>
-            </div>
-            <h3 class="text-lg font-bold mb-3">دفع بالجنيه المصري</h3>
-            <p class="text-sm" style="color: rgba(240, 240, 240, 0.7);">
-              ادفع بالجنيه المصري عبر طرق دفع محلية مريحة بدون قلق بشأن أسعار الصرف.
-            </p>
-          </div>
-
-          <div class="card animate-on-scroll" style="animation-delay: 300ms;">
-            <div class="icon-box icon-box-secondary">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="2" y1="12" x2="22" y2="12"></line>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-              </svg>
-            </div>
-            <h3 class="text-lg font-bold mb-3">اتصال سريع</h3>
-            <p class="text-sm" style="color: rgba(240, 240, 240, 0.7);">
-              شبكة سريعة تربطك بالعالم مع زمن استجابة منخفض سواء لعملائك في مصر أو حول العالم.
-            </p>
-          </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="card animate-on-scroll"><h3 class="text-lg font-bold mb-2">Startups & SaaS</h3><p>Cloud-native stacks, cost controls, secure-by-default delivery pipelines.</p></div>
+          <div class="card animate-on-scroll" style="animation-delay:80ms;"><h3 class="text-lg font-bold mb-2">SMBs & Retail</h3><p>Branch connectivity, POS hardening, asset tracking, and managed support.</p></div>
+          <div class="card animate-on-scroll" style="animation-delay:140ms;"><h3 class="text-lg font-bold mb-2">Factories & Industrial</h3><p>OT/IT segmentation, ruggedized hardware supply, monitoring, and DR.</p></div>
+          <div class="card animate-on-scroll" style="animation-delay:200ms;"><h3 class="text-lg font-bold mb-2">Corporate & Finance</h3><p>ISO27001-aligned security, SOC reporting, DLP, and identity governance.</p></div>
         </div>
-
-        <!-- Stats -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16">
-          <div class="glass p-6 rounded-xl text-center border" style="border-color: var(--glass-border);">
-            <div class="text-3xl md:text-4xl font-bold text-gradient mb-2 counter" data-value="99">99%</div>
-            <div class="text-sm" style="color: rgba(240, 240, 240, 0.7);">ضمان Uptime</div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-10" id="security">
+          <div class="card glass-subtle border" style="border-color:rgba(56,189,248,0.16);">
+            <div class="flex items-center gap-2 mb-3"><div class="icon-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div><h3 class="text-xl font-bold">Security & Compliance</h3></div>
+            <p>Defense in depth covering endpoints, network, apps, and identity — with compliance artifacts ready for audits.</p>
+            <div class="flex flex-wrap gap-2 mt-3">
+              <span class="tag">Zero-trust</span><span class="tag">SOC/SIEM</span><span class="tag">MFA/IdP</span><span class="tag">Hardening</span><span class="tag">Pen testing</span><span class="tag">Backup/DR</span>
+            </div>
           </div>
-          <div class="glass p-6 rounded-xl text-center border" style="border-color: var(--glass-border);">
-            <div class="text-3xl md:text-4xl font-bold text-gradient mb-2 counter" data-value="1000">+1000</div>
-            <div class="text-sm" style="color: rgba(240, 240, 240, 0.7);">عميل سعيد</div>
-          </div>
-          <div class="glass p-6 rounded-xl text-center border" style="border-color: var(--glass-border);">
-            <div class="text-3xl md:text-4xl font-bold text-gradient mb-2">24/7</div>
-            <div class="text-sm" style="color: rgba(240, 240, 240, 0.7);">دعم فني</div>
-          </div>
-          <div class="glass p-6 rounded-xl text-center border" style="border-color: var(--glass-border);">
-            <div class="text-3xl md:text-4xl font-bold text-gradient mb-2">7 أيام</div>
-            <div class="text-sm" style="color: rgba(240, 240, 240, 0.7);">تجربة مجانية</div>
+          <div class="card glass-subtle border" style="border-color:rgba(56,189,248,0.16);">
+            <div class="flex items-center gap-2 mb-3"><div class="icon-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><polyline points="4 14 10 10 14 13 20 7"></polyline><polyline points="4 7 4 17 20 17"></polyline></svg></div><h3 class="text-xl font-bold">Managed IT & Support Plans</h3></div>
+            <p>24/7 service desk, proactive patching, IT asset lifecycle, hardware supply (servers, firewalls, switches, PCs), and vendor management.</p>
+            <div class="flex flex-wrap gap-2 mt-3">
+              <span class="tag">ITIL workflows</span><span class="tag">SLA-driven</span><span class="tag">Onsite & Remote</span><span class="tag">Procurement</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="py-20 px-4 relative overflow-hidden">
-      <div class="absolute inset-0 overflow-hidden pointer-events-none">
-        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] opacity-10 rounded-full blur-3xl" style="background: var(--primary-glow); animation: pulse-glow 3s ease-in-out infinite;"></div>
+    <section id="why" class="py-20 px-4">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="text-3xl md:text-4xl font-bold mb-3">Why INFRAWISE</h2>
+          <p class="text-lg">One accountable partner for infrastructure, security, and software delivery.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="card animate-on-scroll">
+            <h3 class="text-lg font-bold mb-2">Architects + Operators</h3>
+            <p>We design, build, and run. No hand-offs — the same team architects and operates your stack.</p>
+          </div>
+          <div class="card animate-on-scroll" style="animation-delay:100ms;">
+            <h3 class="text-lg font-bold mb-2">Security-first Delivery</h3>
+            <p>Pen testing cadence, threat modeling, and secure SDLC baked into every engagement.</p>
+          </div>
+          <div class="card animate-on-scroll" style="animation-delay:160ms;">
+            <h3 class="text-lg font-bold mb-2">Enterprise Playbooks</h3>
+            <p>Reference architectures for startups to large enterprises, with compliance-aligned documentation.</p>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="container relative z-10">
-        <div class="text-center mb-16">
-          <h2 class="text-3xl md:text-5xl font-bold mb-4">
-            <span class="text-gradient">كلم مهندس دعم دلوقتي</span>
-          </h2>
-          <p class="text-lg md:text-xl max-w-2xl mx-auto mb-8" style="color: rgba(240, 240, 240, 0.7);">
-            فريق الدعم جاهز لمساعدتك في أي وقت
-          </p>
-
-          <!-- WhatsApp Button -->
-          <button id="btn-whatsapp" class="btn btn-lg btn-primary neon-cyan-glow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-            </svg>
-            كلمنا على واتساب
-          </button>
+    <section id="testimonials" class="py-20 px-4" style="background: linear-gradient(to bottom, rgba(11,18,32,0.9), rgba(15,23,42,0.85));">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="text-3xl md:text-4xl font-bold mb-3">Trusted by IT leaders</h2>
+          <p class="text-lg">Enterprise-grade delivery with a responsive partner mindset.</p>
+        </div>
+        <div class="testimonials">
+          <div class="card">
+            <p>"INFRAWISE designed our network backbone, implemented zero-trust, and now runs our 24/7 operations. Incident response time dropped by 60%."</p>
+            <div class="mt-4 text-sm" style="color:rgba(229,231,235,0.8);">CTO, Manufacturing Group</div>
+          </div>
+          <div class="card">
+            <p>"Their security team delivers quarterly pen tests and remediation with clear runbooks. Compliance reporting is now push-button for audits."</p>
+            <div class="mt-4 text-sm" style="color:rgba(229,231,235,0.8);">Head of IT, Financial Services</div>
+          </div>
+          <div class="card">
+            <p>"From VS Code pipelines to managed servers, they ship software and keep it reliable. We finally have one accountable partner."</p>
+            <div class="mt-4 text-sm" style="color:rgba(229,231,235,0.8);">Co-founder, SaaS Startup</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="py-20 px-4">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="text-3xl md:text-4xl font-bold mb-3">Contact & Support</h2>
+          <p class="text-lg">Tell us about your infrastructure, security, or software needs. We respond within one business day.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="card glass-subtle border" style="border-color:rgba(56,189,248,0.16);">
+            <form class="space-y-4">
+              <div>
+                <label class="text-sm mb-1 block">Name</label>
+                <input type="text" class="input" placeholder="Your full name">
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label class="text-sm mb-1 block">Work Email</label>
+                  <input type="email" class="input" placeholder="you@company.com">
+                </div>
+                <div>
+                  <label class="text-sm mb-1 block">Company</label>
+                  <input type="text" class="input" placeholder="Company name">
+                </div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label class="text-sm mb-1 block">Team Size</label>
+                  <input type="text" class="input" placeholder="e.g. 200 users">
+                </div>
+                <div>
+                  <label class="text-sm mb-1 block">Service Focus</label>
+                  <select class="input">
+                    <option>Managed Infrastructure</option>
+                    <option>Network & Security</option>
+                    <option>Software Development</option>
+                    <option>IT Outsourcing</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="text-sm mb-1 block">What do you need?</label>
+                <textarea class="input" rows="4" placeholder="Tell us about your goals or current pain points."></textarea>
+              </div>
+              <button type="button" class="btn btn-primary w-full">Send inquiry</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3 class="text-xl font-bold mb-3">Get immediate support</h3>
+            <div class="space-y-3 text-sm" style="color:rgba(229,231,235,0.8);">
+              <div class="flex items-center gap-2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                <a href="tel:+201234567890" style="color:inherit;">+20 123 456 7890</a>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <a href="mailto:hello@infrawise.io" style="color:inherit;">hello@infrawise.io</a>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                <a href="https://wa.me/201212332993" style="color:inherit;">WhatsApp Support</a>
+              </div>
+              <div class="tag">Response time: <strong>under 1 business day</strong></div>
+              <div class="tag">Onsite coverage: Cairo & nationwide partners</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Portfolio / Clients Section -->
-  <section id="portfolio" class="py-20 px-4" style="background: linear-gradient(180deg, rgba(22,33,62,0.35), rgba(12,20,38,0.6));">
-    <div class="container">
-      <div class="text-center mb-12">
-        <h2 class="text-3xl md:text-5xl font-bold mb-3">
-          <span class="text-gradient">سابقة الأعمال والشركاء</span>
-        </h2>
-        <p class="text-lg max-w-2xl mx-auto" style="color: rgba(240, 240, 240, 0.7);">
-          ثقة شركات كبرى في مصر بخدمات VPS المُدارة بالكامل، أداء ثابت، ودعم مباشر 24/7.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-        <div class="card glass-subtle">
-          <div class="badge" style="background: rgba(0,212,255,0.12); color: var(--primary); border: 1px solid rgba(0,212,255,0.2);">تكنولوجيا</div>
-          <h3 class="card-title mt-3 mb-2">MegaTrust for IT Solutions</h3>
-          <p class="card-description">استضافة تطبيقات مؤسسية مع طبقات حماية متقدمة وUptime عالي لخدمة آلاف المستخدمين يوميًا.</p>
-        </div>
-
-        <div class="card glass-subtle">
-          <div class="badge" style="background: rgba(168,85,247,0.12); color: var(--secondary); border: 1px solid rgba(168,85,247,0.2);">إنشاءات</div>
-          <h3 class="card-title mt-3 mb-2">ASASS Construction</h3>
-          <p class="card-description">استضافة نظم إدارة المشاريع والمستندات بموازنة أحمال وحماية DDoS لضمان استمرار العمل في المواقع.</p>
-        </div>
-
-        <div class="card glass-subtle">
-          <div class="badge" style="background: rgba(34,197,94,0.12); color: var(--neon-green); border: 1px solid rgba(34,197,94,0.2);">توريدات</div>
-          <h3 class="card-title mt-3 mb-2">Kased Khair for General Supplies</h3>
-          <p class="card-description">استضافة متجر إلكتروني وأنظمة مخزون مع نسخ احتياطي يومي ودعم فني محلي على مدار الساعة.</p>
-        </div>
-
-        <div class="card glass-subtle">
-          <div class="badge" style="background: rgba(0,212,255,0.12); color: var(--primary); border: 1px solid rgba(0,212,255,0.2);">هندسة</div>
-          <h3 class="card-title mt-3 mb-2">ASASS Engineering</h3>
-          <p class="card-description">بنية تحتية موثوقة لتطبيقات التصميم وإدارة الفرق، مع جدار حماية وموازنة أحمال لبيئات الإنتاج.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
   <footer>
-    <div class="container py-16 px-4">
-      <!-- Footer Hero -->
-      <div class="glass-subtle rounded-2xl p-8 mb-10 border" style="border-color: rgba(0, 212, 255, 0.12); box-shadow: 0 30px 80px rgba(0,0,0,0.35);">
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
-          <div class="space-y-3">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full" style="background: rgba(0,212,255,0.08); color: var(--primary); border: 1px solid rgba(0,212,255,0.2);">
-              <span class="text-xs">VPS مصر</span>
-              <span style="width: 6px; height: 6px; border-radius: 999px; background: var(--neon-green);"></span>
-              <span class="text-xs" style="color: rgba(240,240,240,0.7);">مركز بيانات محلي</span>
-            </div>
-            <h3 class="text-2xl font-bold text-gradient">شريكك الموثوق لاستضافة مُدارة بالكامل</h3>
-            <p class="text-sm" style="color: rgba(240, 240, 240, 0.7);">
-              بيئة آمنة مع مراقبة حية، حماية DDoS، وطاقم دعم مصري 24/7. أسعار شفافة بالجنيه المصري مع SLA واضح.
-            </p>
-            <div class="flex flex-wrap gap-3 text-xs" style="color: rgba(240,240,240,0.8);">
-              <span class="badge" style="background: rgba(0,212,255,0.12); color: var(--primary); border: 1px solid rgba(0,212,255,0.3);">99.9% Uptime</span>
-              <span class="badge" style="background: rgba(168,85,247,0.12); color: var(--secondary); border: 1px solid rgba(168,85,247,0.3);">دعم مباشر 24/7</span>
-              <span class="badge" style="background: rgba(34,197,94,0.12); color: var(--neon-green); border: 1px solid rgba(34,197,94,0.3);">نسخ احتياطي يومي</span>
+    <div class="container py-12 px-4">
+      <div class="glass-subtle rounded-2xl p-6 mb-8 border" style="border-color:rgba(56,189,248,0.16);">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+          <div>
+            <div class="pill mb-3" style="border-color:rgba(56,189,248,0.22); color:#7dd3fc;">INFRAWISE</div>
+            <h3 class="text-2xl font-bold text-gradient">Smart Infrastructure. Secure Future.</h3>
+            <p style="color:rgba(229,231,235,0.75); margin-top:0.5rem;">Full-service IT partner for infrastructure, security, and software delivery.</p>
+          </div>
+          <div>
+            <div class="font-semibold mb-2" style="color:rgba(229,231,235,0.8);">Navigation</div>
+            <div class="grid grid-cols-2 gap-2 text-sm" style="color:rgba(229,231,235,0.75);">
+              <a href="#services" style="color:inherit;">Services</a>
+              <a href="#builder" style="color:inherit;">Builder</a>
+              <a href="#industries" style="color:inherit;">Industries</a>
+              <a href="#why" style="color:inherit;">Why INFRAWISE</a>
+              <a href="#testimonials" style="color:inherit;">Testimonials</a>
+              <a href="#contact" style="color:inherit;">Contact</a>
             </div>
           </div>
-          <div class="space-y-3">
-            <div class="font-semibold text-sm" style="color: rgba(240,240,240,0.7);">مواقع الخدمة</div>
-            <div class="glass rounded-xl p-4 border" style="border-color: rgba(0,212,255,0.1);">
-              <div class="flex items-center gap-2 mb-2" style="color: rgba(240,240,240,0.85);">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" style="color: var(--primary);">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-                <span>القاهرة، مصر</span>
-              </div>
-              <div class="flex items-center gap-2 text-sm" style="color: rgba(240,240,240,0.7);">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" style="color: var(--neon-green);">
-                  <polyline points="9 11 12 14 22 4"></polyline>
-                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
-                </svg>
-                <span>التزام حوكمة البيانات المحلية</span>
-              </div>
-            </div>
-            <div class="grid grid-cols-2 gap-3 text-sm" style="color: rgba(240,240,240,0.8);">
-              <div class="glass-subtle rounded-xl p-3 border" style="border-color: rgba(0,212,255,0.1);">
-                <div class="text-xs" style="color: rgba(240,240,240,0.6);">الزمن المتاح</div>
-                <div class="font-semibold text-gradient">99.9%</div>
-              </div>
-              <div class="glass-subtle rounded-xl p-3 border" style="border-color: rgba(0,212,255,0.1);">
-                <div class="text-xs" style="color: rgba(240,240,240,0.6);">دعم</div>
-                <div class="font-semibold">24/7 مباشر</div>
-              </div>
-            </div>
-          </div>
-          <div class="space-y-6">
-            <div>
-              <div class="font-bold mb-3">خدماتنا</div>
-              <div class="grid grid-cols-2 gap-3 text-sm" style="color: rgba(240, 240, 240, 0.8);">
-                <a href="#pricing" class="glass-subtle p-3 rounded-lg border" style="border-color: rgba(0,212,255,0.1);">سيرفرات VPS</a>
-                <a href="#" class="glass-subtle p-3 rounded-lg border" style="border-color: rgba(0,212,255,0.1);">سيرفرات مخصصة</a>
-                <a href="#" class="glass-subtle p-3 rounded-lg border" style="border-color: rgba(0,212,255,0.1);">استضافة مشتركة</a>
-                <a href="#" class="glass-subtle p-3 rounded-lg border" style="border-color: rgba(0,212,255,0.1);">حماية DDoS</a>
-              </div>
-            </div>
-            <div>
-              <div class="font-bold mb-3">تواصل معنا</div>
-              <div class="space-y-3 text-sm" style="color: rgba(240, 240, 240, 0.8);">
-                <div class="flex items-center gap-2">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="color: var(--primary);">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                  </svg>
-                  <a href="tel:+201234567890" style="color: inherit;">+20 123 456 7890</a>
-                </div>
-                <div class="flex items-center gap-2">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="color: var(--primary);">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                    <polyline points="22,6 12,13 2,6"></polyline>
-                  </svg>
-                  <a href="mailto:AhmedAshry.hh@gmail.com" style="color: inherit;">AhmedAshry.hh@gmail.com</a>
-                </div>
-                <div class="flex items-center gap-2">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="color: var(--secondary);">
-                    <path d="M12 1v22"></path>
-                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-                  </svg>
-                  <a href="https://wa.me/201212332993" style="color: inherit;">واتساب مباشر</a>
-                </div>
-                <div class="text-xs" style="color: rgba(240,240,240,0.6);">ساعات العمل: 24/7 للدعم الفني</div>
-              </div>
-            </div>
+          <div>
+            <div class="font-semibold mb-2" style="color:rgba(229,231,235,0.8);">Need help?</div>
+            <p style="color:rgba(229,231,235,0.75);">We respond within one business day. Urgent incidents are triaged immediately.</p>
+            <button class="btn btn-primary w-full mt-3" data-scroll="contact">Talk to an expert</button>
           </div>
         </div>
       </div>
-
-      <!-- Separator -->
-      <div class="separator" style="background: var(--border);"></div>
-
-      <!-- Bottom Footer -->
-      <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-sm mt-6" style="color: rgba(240, 240, 240, 0.7);">
-        <div>© 2025 VPS مصر. كل الحقوق محفوظة.</div>
-        <div class="flex items-center gap-6">
-          <a href="privacy.html" style="color: inherit;">سياسة الخصوصية</a>
-          <a href="terms.html" style="color: inherit;">شروط الاستخدام</a>
+      <div class="flex flex-col md:flex-row justify-between items-center gap-3 text-sm" style="color:rgba(229,231,235,0.65);">
+                        <div>(C) 2025 INFRAWISE. All rights reserved.</div>
+        <div class="flex items-center gap-4">
+          <a href="privacy.html" style="color:inherit;">Privacy</a>
+          <a href="terms.html" style="color:inherit;">Terms</a>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- JavaScript -->
   <script type="module" src="js/app.js"></script>
 </body>
 </html>
