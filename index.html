@@ -29,51 +29,28 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/simulator.css">
   <link rel="stylesheet" href="css/animations.css">
-
-  <style>
-    /* Page-specific styling */
-    .nav-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 40; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(56, 189, 248, 0.12); }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1rem 0; }
-    .nav-links { display: flex; align-items: center; gap: 1.25rem; font-size: 0.95rem; color: rgba(229, 231, 235, 0.8); }
-    .nav-links a { color: inherit; }
-    .hero { position: relative; overflow: hidden; padding: 9rem 0 6rem; }
-    .hero-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 2.5rem; }
-    @media (min-width: 1024px) { .hero-grid { grid-template-columns: 1.2fr 1fr; align-items: center; } }
-    .pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.85rem; border-radius: 999px; background: rgba(56, 189, 248, 0.1); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; }
-    .stat-card { background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(56, 189, 248, 0.15); border-radius: 1rem; padding: 1.25rem; }
-    .section-heading { max-width: 780px; margin: 0 auto 2.5rem; text-align: center; }
-    .icon-ring { width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(56, 189, 248, 0.05)); border: 1px solid rgba(56, 189, 248, 0.2); color: #7dd3fc; }
-    .services-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 1rem; }
-    @media (min-width: 768px) { .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (min-width: 1024px) { .services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    .chip { padding: 0.3rem 0.7rem; border-radius: 999px; background: rgba(56, 189, 248, 0.12); color: #e5e7eb; border: 1px solid rgba(56, 189, 248, 0.15); font-size: 0.85rem; }
-    .tag { padding: 0.25rem 0.5rem; border-radius: 6px; background: rgba(148, 163, 184, 0.12); color: rgba(229, 231, 235, 0.86); font-size: 0.85rem; }
-    .testimonials { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 1rem; }
-    @media (min-width: 1024px) { .testimonials { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    .contact-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 1.25rem; }
-    @media (min-width: 1024px) { .contact-grid { grid-template-columns: 1.2fr 1fr; } }
-  </style>
+  <link rel="stylesheet" href="css/page-styles.css">
 </head>
 <body>
   <header class="nav-bar">
     <div class="container nav-inner">
-      <div class="flex items-center gap-3">
+      <a href="index.html" class="flex items-center gap-3" style="text-decoration:none; color:inherit;">
         <div class="icon-ring" style="width:48px;height:48px;">IW</div>
         <div>
           <div class="font-bold text-gradient" style="font-size:1.1rem;">INFRAWISE</div>
           <div style="color:rgba(229,231,235,0.65); font-size:0.85rem;">Enterprise Infrastructure & Security</div>
         </div>
-      </div>
+      </a>
       <nav class="nav-links hidden md:flex">
-        <a href="#services">Services</a>
-        <a href="#simulator">Ecosystem</a>
-        <a href="#builder">Solutions Builder</a>
-        <a href="#industries">Industries</a>
-        <a href="#contact">Contact</a>
+        <a href="services.html">Services</a>
+        <a href="ecosystem.html">Ecosystem</a>
+        <a href="builder.html">Solutions Builder</a>
+        <a href="industries.html">Industries</a>
+        <a href="contact.html">Contact</a>
       </nav>
       <div class="flex items-center gap-3">
-        <button class="btn btn-outline btn-sm" data-scroll="simulator">See How We Secure</button>
-        <button class="btn btn-primary btn-sm" id="cta-consult">Request Consultation</button>
+        <a class="btn btn-outline btn-sm" href="ecosystem.html">See How We Secure</a>
+        <a class="btn btn-primary btn-sm" href="contact.html">Request Consultation</a>
       </div>
     </div>
   </header>
@@ -562,18 +539,18 @@
           <div>
             <div class="font-semibold mb-2" style="color:rgba(229,231,235,0.8);">Navigation</div>
             <div class="grid grid-cols-2 gap-2 text-sm" style="color:rgba(229,231,235,0.75);">
-              <a href="#services" style="color:inherit;">Services</a>
-              <a href="#builder" style="color:inherit;">Builder</a>
-              <a href="#industries" style="color:inherit;">Industries</a>
-              <a href="#why" style="color:inherit;">Why INFRAWISE</a>
-              <a href="#testimonials" style="color:inherit;">Testimonials</a>
-              <a href="#contact" style="color:inherit;">Contact</a>
+              <a href="services.html" style="color:inherit;">Services</a>
+              <a href="builder.html" style="color:inherit;">Builder</a>
+              <a href="industries.html" style="color:inherit;">Industries</a>
+              <a href="index.html#why" style="color:inherit;">Why INFRAWISE</a>
+              <a href="index.html#testimonials" style="color:inherit;">Testimonials</a>
+              <a href="contact.html" style="color:inherit;">Contact</a>
             </div>
           </div>
           <div>
             <div class="font-semibold mb-2" style="color:rgba(229,231,235,0.8);">Need help?</div>
             <p style="color:rgba(229,231,235,0.75);">We respond within one business day. Urgent incidents are triaged immediately.</p>
-            <button class="btn btn-primary w-full mt-3" data-scroll="contact">Talk to an expert</button>
+            <a class="btn btn-primary w-full mt-3" href="contact.html">Talk to an expert</a>
           </div>
         </div>
       </div>
